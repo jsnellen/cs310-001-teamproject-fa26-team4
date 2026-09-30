@@ -36,4 +36,8 @@ public final class DAOFactory {
         return new BadgeDAO(this);
     }
 
+    public EmployeeDAO getEmployeeDAO() {
+        return new EmployeeDAO(this);
+    }
+
 }
