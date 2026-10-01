@@ -10,4 +10,29 @@ package edu.jsu.mcis.cs310.tas_fa26;
  */
 public class department {
     
+    private int id;
+    private String description;
+    private int terminalid;
 }
+
+public int getId(){
+    return id;
+}
+
+public String getDescription(){
+    return description;
+}
+
+public int getTerminlid(){
+    return terminalid;
+}
+
+ @Override
+    public String toString() {
+
+        StringBuilder s = new StringBuilder();
+        return "#" +id + " (" + description + "), Terminal ID: " +terminlid;
+
+        return s.toString();
+        
+    }
