@@ -1,38 +1,50 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package edu.jsu.mcis.cs310.tas_fa26;
 
-/**
- *
- * @author Rodney
- */
-public class department {
+//Create the class for Department
+public class Department {
     
+    //Makeing the varibles
     private int id;
     private String description;
     private int terminalid;
-}
+    
+    //Makeing the varibles public and not priavte
+    public Department(int id, String description, int terminalid) {
+        this.id = id;
+        this.description = description;
+        this.terminalid = terminalid;
+        
+    }
 
-public int getId(){
-    return id;
-}
+    // Getter for ID
+    public int getId(){
+        return id;
+    }
 
-public String getDescription(){
-    return description;
-}
+    //Getter for Description
+    public String getDescription(){
+        return description;
+    }
 
-public int getTerminlid(){
-    return terminalid;
-}
+    //Getter for TerminlID
+    public int getTerminlid(){
+        return terminalid;
+    }
 
+    //To override of the Stringbuilder to form the ID, Description, TerminID
  @Override
     public String toString() {
 
         StringBuilder s = new StringBuilder();
-        return "#" +id + " (" + description + "), Terminal ID: " +terminlid;
+        
+        s.append('#').append(id).append(' ');
+        
+        s.append('(').append(description).append(')');
+        
+        s.append('(').append(terminalid).append(')');
 
         return s.toString();
         
     }
+    
+}

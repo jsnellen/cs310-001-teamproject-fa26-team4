@@ -1,34 +1,38 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package edu.jsu.mcis.cs310.tas_fa26.dao;
 
+//All of the imports I used
 import edu.jsu.mcis.cs310.tas_fa26.Department;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-/**
- *
- * @author Rodney
- */
+//This is creating the Department DAO Class
 public class DepartmentDAO {
      private static final String QUERY_FIND = "SELECT * FROM department WHERE id = ?";
+     
+     private static final String QUERY_FIND_BY_DESCRIPTION = 
+             "SELECT description FROM eventType WHERE id = ?";
 
     private final DAOFactory daoFactory;
 
     DepartmentDAO(DAOFactory daoFactory) {
-
         this.daoFactory = daoFactory;
-
     }
 
+    // Find by department ID
     public Department find(int id) {
+        return runQuery(QUERY_FIND, String.valueOf(id), true);
+    }
 
-        Dapartment department = null;
+    // Find by dapartment
+    public Department find(Department department) {
+        return runQuery(QUERY_FIND_BY_DESCRIPTION, department.getDescription(), true);
+    }
+    //Tring to find and pull the dapartments into the code
+    private Department runQuery(String query, String param, boolean numeric) {
 
+        Department department = null;
         PreparedStatement ps = null;
         ResultSet rs = null;
 
@@ -38,25 +42,26 @@ public class DepartmentDAO {
 
             if (conn.isValid(0)) {
 
-                ps = conn.prepareStatement(QUERY_FIND);
-                ps.setInt(1, id);
+                ps = conn.prepareStatement(query);
 
+                if (numeric) {
+                    ps.setInt(1, Integer.parseInt(param));
+                } else {
+                    ps.setString(1, param);
+                }
 
-                    rs = ps.executeQuery();
+                rs = ps.executeQuery();
 
-                    if (rs.next()) {
-
-                        String description = rs.getString("description");
-                        int terminalid = re.getInt("terminlid")
-                        department = new Department(id, description, terminalid);
-
-                    }
-
+                if (rs.next()) {
+                    int id = rs.getInt("id");
+                    String description = rs.getString("description");
+                    int terminalid = rs.getInt("terminalid");
+                    department = new Department(id, description, terminalid);
                 }
 
             }
-
-        } catch (SQLException e) {
+            //This is to make sure that noting was kept that could harm the code
+        }catch (SQLException e) {
 
             throw new DAOException(e.getMessage());
 
@@ -80,8 +85,5 @@ public class DepartmentDAO {
         }
 
         return department;
-
     }
-
 }
-
