@@ -45,7 +45,7 @@ public class Punch {
         //Stroe the database ID
         this.id = id;
         
-        //Store the terminalID
+        //Store the terminal ID
         this.terminalID = terminalID;
         
         //Store employee's badge
@@ -93,7 +93,7 @@ public class Punch {
         return adjustmentType;
     }
     
-    //Create a readbale String using the original timestamp
+    //Create a readable String using the original timestamp
     public String printOriginal(){
         
         //Defines the date and time format

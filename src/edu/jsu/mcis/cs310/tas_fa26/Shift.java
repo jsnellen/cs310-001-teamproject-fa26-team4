@@ -26,6 +26,7 @@ public class Shift {
         //Convert the database ID from String to Integer
         id = Integer.valueOf(values.get("id"));
         
+        //Description is already a String so it doesn't need to be converted
         description = values.get("description");
         
         //Convert the shift times from String to LocalTime

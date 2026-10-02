@@ -154,6 +154,8 @@ public class ShiftDAO {
             }
 
         } catch(SQLException e){
+            
+            //Convert the SQL error into DAOException
             throw new DAOException(e.getMessage());
             
         } finally{
