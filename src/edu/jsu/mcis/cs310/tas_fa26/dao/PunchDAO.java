@@ -12,7 +12,7 @@ public class PunchDAO {
     private static final String QUERY_FIND = "SELECT * FROM event WHERE id = ?";
     
     //Retrieves the description for an event type
-    private static final String QUERY_EVENT_TYPE = "SELECT  description FROM eventType WHERE id = ?";
+    private static final String QUERY_EVENT_TYPE = "SELECT description FROM eventType WHERE id = ?";
     
     //Provides the database connection
     private final DAOFactory daofactory;
@@ -55,6 +55,7 @@ public class PunchDAO {
                         //Get the terminal where the punch occured
                         int terminalID = rs.getInt("terminalID");
                         
+                        //Get the badge ID
                         String badgeID = rs.getString("badgeID");
                         
                         //Get the original punch timestamp
@@ -78,12 +79,13 @@ public class PunchDAO {
             }
             
         } catch(SQLException e){
+            
             //Convert the SQL error into DAOException
             throw new DAOException(e.getMessage());
             
         } finally{
             
-            //Close the ResultSet when finished
+            //Close the ResultSet
             if(rs != null){
                 try{
                     rs.close();
@@ -161,6 +163,7 @@ public class PunchDAO {
                 
             }
         } catch(SQLException e){
+            
             //Convert the SQL error into DAOException
             throw new DAOException(e.getMessage());
             
