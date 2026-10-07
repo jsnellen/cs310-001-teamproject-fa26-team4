@@ -38,9 +38,9 @@ public class PunchCreateTest {
         /* Get Punch Properties */
         
         String badgeid = p1.getBadge().getId();
-        ots = p1.getOriginaltimestamp();
-        int terminalid = p1.getTerminalid();
-        EventType punchtype = p1.getPunchtype();
+        ots = p1.getOriginalTimeStamp();
+        Integer terminalID = p1.getTerminalID();
+        EventType punchtype = p1.getPunchType();
 
         /* Insert Punch Into Database */
         
@@ -54,10 +54,10 @@ public class PunchCreateTest {
         
         assertEquals(badgeid, p2.getBadge().getId());
 
-        rts = p2.getOriginaltimestamp();
+        rts = p2.getOriginalTimeStamp();
 
-        assertEquals(terminalid, p2.getTerminalid());
-        assertEquals(punchtype, p2.getPunchtype());
+        assertEquals(terminalID, p2.getTerminalID());
+        assertEquals(punchtype, p2.getPunchType());
         assertEquals(ots.format(dtf), rts.format(dtf));
 
     }
