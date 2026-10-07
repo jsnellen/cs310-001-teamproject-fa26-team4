@@ -250,7 +250,7 @@ public class PunchDAO {
             // EventType database IDs
             int eventTypeID;
 
-            switch (punch.getPunchType()) {
+            switch(punch.getPunchType()) {
                 case CLOCK_IN:
                     eventTypeID = 1;
                     break;

@@ -39,7 +39,7 @@ public class PunchCreateTest {
         
         String badgeid = p1.getBadge().getId();
         ots = p1.getOriginalTimeStamp();
-        int terminalid = p1.getTerminalID();
+        Integer terminalID = p1.getTerminalID();
         EventType punchtype = p1.getPunchType();
 
         /* Insert Punch Into Database */
