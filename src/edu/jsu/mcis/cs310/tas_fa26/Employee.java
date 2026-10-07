@@ -10,7 +10,12 @@ import java.time.format.DateTimeFormatter;
  *
  * @author paris
  */
+
+
 public class Employee {
+    
+    // Stores the employees information and other TAS objects
+    
     private final int id;
     private final String firstname;
     private final String middlename;
@@ -20,6 +25,9 @@ public class Employee {
     private final Department department;
     private final Shift shift;
     private final EmployeeType type;
+    
+    // Creates an employee object using information from the database 
+    
     
     public Employee(int id, String firstname, String middlename, String lastname, 
             LocalDateTime active, Badge badge, Department department, Shift shift, EmployeeType type) {
@@ -35,6 +43,9 @@ public class Employee {
         this.type = type;
     }
     
+
+// Getters for employee's information
+
     public int getID() {
         return id;
     }
@@ -70,6 +81,9 @@ public class Employee {
     public EmployeeType getType() {
         return type;
     }
+    
+    
+    // Formats the employee's information for required TAS display 
     
     @Override
     public String toString() {

@@ -12,6 +12,8 @@ import java.time.LocalDateTime;
  */
 public class EmployeeDAO {
     
+    // SQL queries used to find employees by ID or badge
+    
     private static final String QUERY_FIND = 
             "Select * FROM employee WHERE id = ?";
     
@@ -25,7 +27,11 @@ public class EmployeeDAO {
         
     } 
 
-public Employee find(int id) {
+
+    // Finds an employee in the database using the employee's ID
+    
+    
+    public Employee find(int id) {
     Employee employee = null;
     
     PreparedStatement ps =null; 
@@ -45,6 +51,8 @@ public Employee find(int id) {
                 rs = ps.getResultSet();
                 
                 if (rs.next()) {
+                    
+                    // Gets the employee's information from the database result
                     
                     String firstname = rs.getString("firstname");
                     String middlename = rs.getString("middlename");
@@ -66,6 +74,10 @@ public Employee find(int id) {
                         String badgeId = rs.getString("badgeid");
                         int departmentId = rs.getInt("departmentid");
                         int shiftId = rs.getInt("shiftid");
+                        
+                        
+        // Gets the employee's related badge, department, and shift information
+                        
                         
                         Badge badge = daoFactory.getBadgeDAO().find(badgeId);
       Department department = daoFactory.getDepartmentDAO().find(departmentId);
@@ -104,9 +116,10 @@ employee = new Employee(id, firstname, middlename, lastname,
     return employee;
 }
 
+        // Finds an employee by badge, then uses the employee ID to retrieve the full employee
 
 
-public Employee find(Badge badge) {
+    public Employee find(Badge badge) {
 
     Employee employee = null;
     
