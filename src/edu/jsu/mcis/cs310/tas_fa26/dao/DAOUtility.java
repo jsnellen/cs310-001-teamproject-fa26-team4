@@ -34,9 +34,28 @@ public final class DAOUtility {
                 //Your total minutes being saved all in once whille being with how long the duration was
                 totalMinutes += duration.toMinutes();
             }
+            
+        }
         // To get the totalMinutes back to be used else where
-        return totalMinutes;
-       
+        return totalMinutes;    
     }
+    
+}
 
+/* Get/Adjust Daily Punch List
+            ArrayList<Punch> dailypunchlist = punchDAO.list(b, p.getOriginalTimeStamp().toLocalDate());
 
+            for (Punch punch : dailypunchlist) {
+                punch.adjust(s);
+            }
+
+            /* JSON Conversion
+            String actualJSON = DAOUtility.getPunchListAsJSON(dailypunchlist);
+
+            ArrayList<HashMap<String, String>> actual = (ArrayList) Jsoner.deserialize(actualJSON);
+
+            /* Compare to Expected JSON 
+            assertEquals(expected, actual);
+
+        }
+ */
