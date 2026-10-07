@@ -83,7 +83,7 @@ public class DepartmentDAO {
             }
 
         }
-
+        //Final step is to return the dapartment
         return department;
     }
 }
