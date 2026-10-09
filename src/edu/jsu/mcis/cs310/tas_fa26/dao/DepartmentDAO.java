@@ -12,7 +12,7 @@ public class DepartmentDAO {
      private static final String QUERY_FIND = "SELECT * FROM department WHERE id = ?";
      
      private static final String QUERY_FIND_BY_DESCRIPTION = 
-             "SELECT description FROM eventType WHERE id = ?";
+             "SELECT * FROM department WHERE description = ?";
 
     private final DAOFactory daoFactory;
 
@@ -27,7 +27,7 @@ public class DepartmentDAO {
 
     // Find by dapartment
     public Department find(Department department) {
-        return runQuery(QUERY_FIND_BY_DESCRIPTION, department.getDescription(), true);
+        return runQuery(QUERY_FIND_BY_DESCRIPTION, department.getDescription(), false);
     }
     //Tring to find and pull the dapartments into the code
     private Department runQuery(String query, String param, boolean numeric) {

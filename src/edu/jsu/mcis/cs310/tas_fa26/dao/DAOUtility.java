@@ -25,14 +25,16 @@ public final class DAOUtility {
             
             //Makeing sure that it is pulling from the right punch and not just pulling from a random one
             if (clockIn.getPunchType()== EventType.CLOCK_IN
-                    && clockOut.getPunchType() == EventType.CLOCK_OUT){
+                    && clockOut.getPunchType() == EventType.CLOCK_OUT && 
+                    clockIn.getAdjustedTimeStamp() != null && 
+                    clockOut.getAdjustedTimeStamp() != null){
                 
                 Duration duration = Duration.between(
                         clockIn.getAdjustedTimeStamp(),
                         clockOut.getAdjustedTimeStamp()
                 );
                 //Your total minutes being saved all in once whille being with how long the duration was
-                totalMinutes += duration.toMinutes();
+                totalMinutes += (int) duration.toMinutes();
             }
             
         }
@@ -40,22 +42,40 @@ public final class DAOUtility {
         return totalMinutes;    
     }
     
-}
 
-/* Get/Adjust Daily Punch List
-            ArrayList<Punch> dailypunchlist = punchDAO.list(b, p.getOriginalTimeStamp().toLocalDate());
 
-            for (Punch punch : dailypunchlist) {
-                punch.adjust(s);
-            }
+    //Convert an adjusted daily punch list into the JSON format
+    public static String getPunchListAsJSON(ArrayList<Punch> dailyPunchList){
+    
+        //A JSON array holds one JSON object for each punch
+        JsonArray records = new JsonArray();
+        
+        //Defines the date and time format
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("EEE MM/dd/yyyy HH:mm:ss");
+    
+        for(Punch punch : dailyPunchList){
+        
+            JsonObject record = new JsonObject();
+        
+            //Keep the field names and string values
+            record.put("originaltimestamp", punch.getOriginalTimeStamp().format(formatter).toUpperCase());
 
-            /* JSON Conversion
-            String actualJSON = DAOUtility.getPunchListAsJSON(dailypunchlist);
+            record.put("badgeid", punch.getBadge().getId());
 
-            ArrayList<HashMap<String, String>> actual = (ArrayList) Jsoner.deserialize(actualJSON);
+            record.put("adjustedtimestamp", punch.getAdjustedTimeStamp().format(formatter).toUpperCase());
 
-            /* Compare to Expected JSON 
-            assertEquals(expected, actual);
+            record.put("adjustmenttype", punch.getAdjustmentType().toString());
 
+            record.put("terminalid", String.valueOf(punch.getTerminalID()));
+
+            record.put("id", String.valueOf(punch.getID()));
+
+            record.put("punchtype", punch.getPunchType().toString());
+
+            records.add(record);
         }
- */
+    
+    //Let the JSON library handle the rest
+    return Jsoner.serialize(records);
+    }
+}

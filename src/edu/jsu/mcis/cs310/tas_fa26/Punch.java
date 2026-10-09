@@ -15,6 +15,10 @@ public class Punch {
     private EventType punchType;
     private PunchAdjustmentType adjustmentType;
     
+    // Format timestamps for the assignment's expected output.
+    private static final DateTimeFormatter FORMATTER =
+            DateTimeFormatter.ofPattern("EEE MM/dd/yyyy HH:mm:ss");
+    
     //Create a new Punch that hasn't been saved yet
     public Punch(int terminalID, Badge badge, EventType punchType){
         
@@ -307,6 +311,12 @@ public class Punch {
         
         //Defines the date and time format
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("EEE MM/dd/yyyy HH:mm:ss");
+        
+        //Avoid a null timestamp if adjust() has not been called
+        if(adjustedTimeStamp == null){
+            
+            return printOriginal() + "(Not Adjusted)";
+        }
         
         return String.format("#%s %s: %s (%s)", badge, punchType, adjustedTimeStamp.format(formatter).toUpperCase(), adjustmentType);
         

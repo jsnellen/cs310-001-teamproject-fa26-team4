@@ -5,6 +5,8 @@ import edu.jsu.mcis.cs310.tas_fa26.EventType;
 import edu.jsu.mcis.cs310.tas_fa26.Punch;
 import edu.jsu.mcis.cs310.tas_fa26.Employee;
 import java.sql.*;
+import java.time.LocalDate;
+import java.util.ArrayList;
 
 
 public class PunchDAO {
@@ -301,4 +303,52 @@ public class PunchDAO {
     return punchID;
     }
     
+    //Retrieve every punch for a badge on a particular date
+    public ArrayList<Punch> list(Badge badge, LocalDate date) {
+
+    //Store the matching punches in timestamp order
+    ArrayList<Punch> punches = new ArrayList<>();
+
+    String query = "SELECT * FROM event " + "WHERE badgeID = ? AND DATE(timestamp) = ? " + "ORDER BY timestamp, id";
+
+    try (PreparedStatement ps = daofactory.getConnection().prepareStatement(query)) {
+
+        //Set the badge ID and requested date
+        ps.setString(1, badge.getId());
+        ps.setDate(2, java.sql.Date.valueOf(date));
+
+        try (ResultSet rs = ps.executeQuery()) {
+
+            //Process every matching database row
+            while (rs.next()) {
+
+                int id = rs.getInt("id");
+                int terminalID = rs.getInt("terminalID");
+                String badgeID = rs.getString("badgeID");
+                Timestamp timestamp = rs.getTimestamp("timestamp");
+                int eventTypeID = rs.getInt("eventTypeID");
+
+                //Retrieve the badge and convert the event type
+                Badge punchBadge = daofactory.getBadgeDAO().find(badgeID);
+
+                EventType punchType = findEventType(eventTypeID);
+
+                //Build a Punch from the database values
+                Punch punch = new Punch(id, terminalID, punchBadge, timestamp.toLocalDateTime(), punchType);
+
+                punches.add(punch);
+            }
+        }
+
+    } catch (SQLException e) {
+        
+        // Report database errors using the DAO exception.
+        throw new DAOException(e.getMessage());
+        
+    }
+
+    return punches;
+    
+    }
+
 }
