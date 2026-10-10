@@ -117,8 +117,8 @@ public class Shift {
     @Override
     public String toString(){
         
-        return String.format("Shift %d: %s - %s (%d minutes); Lunch: %s - %s (%d minutes)",
-                id, shiftStart, shiftStop, shiftDuration,
+        return String.format("%s: %s - %s (%d minutes); Lunch: %s - %s (%d minutes)",
+                description, shiftStart, shiftStop, shiftDuration,
                 lunchStart, lunchStop, lunchDuration);
     }
     
