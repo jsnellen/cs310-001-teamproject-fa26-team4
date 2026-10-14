@@ -16,8 +16,7 @@ public class Punch {
     private PunchAdjustmentType adjustmentType;
     
     // Format timestamps for the assignment's expected output.
-    private static final DateTimeFormatter FORMATTER =
-            DateTimeFormatter.ofPattern("EEE MM/dd/yyyy HH:mm:ss");
+    private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("EEE MM/dd/yyyy HH:mm:ss");
     
     //Create a new Punch that hasn't been saved yet
     public Punch(int terminalID, Badge badge, EventType punchType){

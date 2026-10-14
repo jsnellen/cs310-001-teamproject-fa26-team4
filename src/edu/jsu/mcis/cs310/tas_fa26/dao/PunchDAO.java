@@ -115,6 +115,7 @@ public class PunchDAO {
         }
         
         return punch;
+        
     }
     
     //Convert an event type ID from the database into an EventType enum
@@ -160,6 +161,7 @@ public class PunchDAO {
                             if(databaseDescription.contains(enumDescription)){
                                 
                                 return type;
+                                
                             }
                             
                         }
@@ -339,16 +341,62 @@ public class PunchDAO {
                 punches.add(punch);
             }
         }
-
-    } catch (SQLException e) {
         
-        // Report database errors using the DAO exception.
-        throw new DAOException(e.getMessage());
+        } catch (SQLException e) {
         
-    }
-
-    return punches;
+            //Report database errors using the DAO exception
+            throw new DAOException(e.getMessage());
+        }
     
+        return punches;
+    
+    }
+        
+    //Retrieve every punch for a badge between two dates, inclusive
+    public ArrayList<Punch> list(Badge badge, LocalDate begin, LocalDate end) {
+
+        //Store punches in chronological order
+        ArrayList<Punch> punches = new ArrayList<>();
+
+        String query = "SELECT * FROM event " + "WHERE badgeID = ? " + "AND DATE(timestamp) BETWEEN ? AND ? " + "ORDER BY timestamp, id";
+
+        try (PreparedStatement ps = daofactory.getConnection().prepareStatement(query)) {
+
+            //Set the badge ID and inclusive date range
+            ps.setString(1, badge.getId());
+            ps.setDate(2, java.sql.Date.valueOf(begin));
+            ps.setDate(3, java.sql.Date.valueOf(end));
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                while (rs.next()) {
+
+                    int id = rs.getInt("id");
+                    int terminalID = rs.getInt("terminalID");
+                    String badgeID = rs.getString("badgeID");
+                    Timestamp timestamp = rs.getTimestamp("timestamp");
+                    int eventTypeID = rs.getInt("eventTypeID");
+
+                    //Retrieve the badge and punch type
+                    Badge punchBadge = daofactory.getBadgeDAO().find(badgeID);
+
+                    EventType punchType = findEventType(eventTypeID);
+
+                    //Create the Punch object
+                    Punch punch = new Punch(id, terminalID, punchBadge, timestamp.toLocalDateTime(), punchType);
+
+                punches.add(punch);
+            }
+        }
+
+        }catch (SQLException e) {
+            
+            //Report database errors using the DAO exception
+            throw new DAOException(e.getMessage());
+            
+        }
+
+        return punches;
     }
 
 }
