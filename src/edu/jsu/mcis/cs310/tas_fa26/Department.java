@@ -41,7 +41,7 @@ public class Department {
         
         s.append('(').append(description).append(')');
         
-        s.append('(').append(terminalid).append(')');
+        s.append(", Terminal ID: ").append(terminalid);
 
         return s.toString();
         

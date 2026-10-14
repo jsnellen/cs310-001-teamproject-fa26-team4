@@ -15,6 +15,7 @@ public final class DAOUtility {
     //This is for calulateing the total minutes you are clocked in for
     public static int calculateTotalMinutes(ArrayList<Punch>dailypunchlist, Shift shift){
         int totalMinutes = 0;
+        boolean lunchPunched = false;
         
         //The loop to make sure to make sure that all the daily Punches are hit
         for (int i = 0; i < dailypunchlist.size() - 1; i++){
@@ -29,12 +30,21 @@ public final class DAOUtility {
                     clockIn.getAdjustedTimeStamp() != null && 
                     clockOut.getAdjustedTimeStamp() != null){
                 
-                Duration duration = Duration.between(
+                totalMinutes += (int) Duration.between(
                         clockIn.getAdjustedTimeStamp(),
                         clockOut.getAdjustedTimeStamp()
-                );
+                ).toMinutes();
                 //Your total minutes being saved all in once whille being with how long the duration was
-                totalMinutes += (int) duration.toMinutes();
+                LocalTime outTime = clockOut.getAdjustedTimeStamp().toLocalTime();
+                if(!outTime.isBefore(shift.getLunchStart())
+                        && !outTime.isAfter(shift.getLunchStop())){
+                    lunchPunched = true;
+                }
+                
+                if(!lunchPunched && totalMinutes > shift.getLunchThreshold()){
+                    totalMinutes -= shift.getLunchDuration();
+                }
+                
             }
             
         }
