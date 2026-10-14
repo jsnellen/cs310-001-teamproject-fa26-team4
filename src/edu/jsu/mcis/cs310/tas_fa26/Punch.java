@@ -316,9 +316,10 @@ public class Punch {
         if(adjustedTimeStamp == null){
             
             return printOriginal() + "(Not Adjusted)";
+            
         }
         
-        return String.format("#%s %s: %s (%s)", badge, punchType, adjustedTimeStamp.format(formatter).toUpperCase(), adjustmentType);
+        return String.format("#%s %s: %s (%s)", badge.getId(), punchType, adjustedTimeStamp.format(formatter).toUpperCase(), adjustmentType);
         
     }
     

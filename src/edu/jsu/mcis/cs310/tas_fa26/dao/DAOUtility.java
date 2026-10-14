@@ -55,24 +55,24 @@ public final class DAOUtility {
     
         for(Punch punch : dailyPunchList){
         
-            JsonObject record = new JsonObject();
+            JsonObject punchData = new JsonObject();
         
             //Keep the field names and string values
-            record.put("originaltimestamp", punch.getOriginalTimeStamp().format(formatter).toUpperCase());
+            punchData.put("originaltimestamp", punch.getOriginalTimeStamp().format(formatter).toUpperCase());
 
-            record.put("badgeid", punch.getBadge().getId());
+            punchData.put("badgeid", punch.getBadge().getId());
 
-            record.put("adjustedtimestamp", punch.getAdjustedTimeStamp().format(formatter).toUpperCase());
+            punchData.put("adjustedtimestamp", punch.getAdjustedTimeStamp().format(formatter).toUpperCase());
 
-            record.put("adjustmenttype", punch.getAdjustmentType().toString());
+            punchData.put("adjustmenttype", punch.getAdjustmentType().toString());
 
-            record.put("terminalid", String.valueOf(punch.getTerminalID()));
+            punchData.put("terminalid", String.valueOf(punch.getTerminalID()));
 
-            record.put("id", String.valueOf(punch.getID()));
+            punchData.put("id", String.valueOf(punch.getID()));
 
-            record.put("punchtype", punch.getPunchType().toString());
+            punchData.put("punchtype", punch.getPunchType().toString());
 
-            records.add(record);
+            records.add(punchData);
         }
     
     //Let the JSON library handle the rest
