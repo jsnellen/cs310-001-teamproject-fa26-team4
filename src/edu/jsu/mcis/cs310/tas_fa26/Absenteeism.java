@@ -8,6 +8,8 @@ package edu.jsu.mcis.cs310.tas_fa26;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.DayOfWeek;
+import java.time.temporal.TemporalAdjusters;
 import java.time.format.DateTimeFormatter;
         
 public class Absenteeism {
@@ -17,9 +19,10 @@ public class Absenteeism {
     private BigDecimal percentage;
     
     // Constructor
-    public Absenteeism(Employee employee, LocalDate payPeriodStart, BigDecimal percentage) {
+    public Absenteeism(Employee employee, LocalDate payPeriod, BigDecimal percentage) {
         this.employee = employee;
-        this.payPeriodStart = payPeriodStart;
+        // The actual date is payPeriod, the adjusted value is payPeriodStart
+        this.payPeriodStart = payPeriod.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY));
         this.percentage = percentage;
     }
     
@@ -36,8 +39,8 @@ public class Absenteeism {
         return payPeriodStart;
     }
     
-    public void setPayPeriodStart(LocalDate payPeriodStart) {
-        this.payPeriodStart = payPeriodStart;
+    public void setPayPeriodStart(LocalDate payPeriod) {
+        this.payPeriodStart = payPeriod.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY));
     }
     
     public BigDecimal getPercentage() {
