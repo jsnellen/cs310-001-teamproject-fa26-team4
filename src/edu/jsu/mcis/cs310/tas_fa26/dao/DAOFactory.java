@@ -55,5 +55,9 @@ public final class DAOFactory {
     public AbsenteeismDAO getAbsenteeismDAO() {
         return new AbsenteeismDAO(this);
     }
+    
+    public ShiftAssignmentDAO getShiftAssignmentDAO() {
+    return new ShiftAssignmentDAO(this);
+}
 
 }
