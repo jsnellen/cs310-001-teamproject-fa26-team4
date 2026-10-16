@@ -8,6 +8,7 @@ import java.util.*;
 import java.time.temporal.ChronoUnit;
 import java.time.format.DateTimeFormatter;
 import com.github.cliftonlabs.json_simple.*;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 
 
@@ -88,4 +89,71 @@ public final class DAOUtility {
     //Let the JSON library handle the rest
     return Jsoner.serialize(records);
     }
+    
+    
+    public static BigDecimal calculateAbsenteeism(ArrayList<Punch> punchlist, Shift s) {
+        
+        // Calculate the scheduled working minutes for five days 
+        
+        int dailyMinutes = s.getShiftDuration() - s.getLunchDuration();
+        int scheduledMinutes = dailyMinutes *5;
+        
+        // stores the total minutes worked during the pay period 
+        
+        int workedMinutes = 0;
+        
+        //keep track of days when lunch needs to be deducted 
+        
+        HashSet<LocalDate> lunchDays = new HashSet<>();
+        
+        // go through each punch in the pay period 
+        
+        for (int i = 0; i < punchlist.size() - 1; i++) {
+            
+            Punch clockIn = punchlist.get(i);
+            Punch clockOut = punchlist.get(i + 1);
+            
+            // check for a valid clock in and out pair 
+            
+            if (clockIn.getPunchType()== EventType.CLOCK_IN
+                    && clockOut.getPunchType() == EventType.CLOCK_OUT
+                    && clockIn.getAdjustedTimeStamp() != null
+                    && clockOut.getAdjustedTimeStamp() != null) {
+            
+            workedMinutes += (int) Duration.between(
+            clockIn.getAdjustedTimeStamp(),
+                    clockOut.getAdjustedTimeStamp()
+            ).toMinutes();
+            
+            // Check whether the employee worked through lunch
+                LocalDate workDate = clockIn.getAdjustedTimeStamp().toLocalDate();
+
+                LocalDateTime lunchStart =
+                        LocalDateTime.of(workDate, s.getLunchStart());
+
+                LocalDateTime lunchStop =
+                        LocalDateTime.of(workDate, s.getLunchStop());
+
+                if (!clockIn.getAdjustedTimeStamp().isAfter(lunchStart)
+                        && !clockOut.getAdjustedTimeStamp().isBefore(lunchStop)) {                        
+            lunchDays.add(workDate);
+            
+        }
+        }
+        }
+         
+// Subtract lunch for days worked through lunch
+        workedMinutes -= lunchDays.size() * s.getLunchDuration();
+
+   BigDecimal missedMinutes =
+        BigDecimal.valueOf(scheduledMinutes - workedMinutes);
+
+return missedMinutes
+        .multiply(BigDecimal.valueOf(100))
+        .divide(BigDecimal.valueOf(scheduledMinutes), 2, 
+                java.math.RoundingMode.HALF_UP);
+
+}       
 }
+
+
