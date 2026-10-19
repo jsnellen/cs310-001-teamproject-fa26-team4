@@ -13,6 +13,8 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.time.DayOfWeek;
+import java.time.temporal.TemporalAdjusters;
 import java.math.BigDecimal;
 
 public class AbsenteeismDAO {
@@ -29,7 +31,7 @@ public class AbsenteeismDAO {
     }
 
     // Retrieve a Record
-    public Absenteeism find(Employee e, LocalDate payPeriodStart) {
+    public Absenteeism find(Employee e, LocalDate payPeriod) {
         Absenteeism absenteeism = null;
         PreparedStatement ps = null;
         ResultSet rs = null;
@@ -40,6 +42,8 @@ public class AbsenteeismDAO {
             if (conn.isValid(0)) {
                 ps = conn.prepareStatement(QUERY_FIND);
                 ps.setInt(1, e.getID());
+                
+                LocalDate payPeriodStart = payPeriod.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY));
                 ps.setDate(2, java.sql.Date.valueOf(payPeriodStart));
 
                 boolean hasResults = ps.execute();
