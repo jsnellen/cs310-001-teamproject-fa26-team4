@@ -28,27 +28,19 @@ public class ShiftAssignment {
     
     //Return all of the variables you just made
     public int GetId(){
-        
         return id;
-        
     }
     
     public int GetEmployeeId(){
-        
         return employeeId;
-        
     }
     
     public int GetShiftId(){
-        
         return shiftId;
-        
     }
     
     public LocalDate GetWorkDate(){
-        
         return workDate;
-        
     }
     
     //Create a readable description of the assignment

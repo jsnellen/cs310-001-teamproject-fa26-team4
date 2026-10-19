@@ -57,7 +57,7 @@ public final class DAOFactory {
     }
     
     public ShiftAssignmentDAO getShiftAssignmentDAO() {
-    return new ShiftAssignmentDAO(this);
-}
+        return new ShiftAssignmentDAO(this);
+    }
 
 }
