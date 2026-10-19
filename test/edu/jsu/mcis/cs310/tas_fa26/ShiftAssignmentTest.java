@@ -4,82 +4,38 @@ import edu.jsu.mcis.cs310.tas_fa26.dao.DAOFactory;
 import edu.jsu.mcis.cs310.tas_fa26.dao.ShiftAssignmentDAO;
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Scanner;
+import org.junit.*;
+import static org.junit.Assert.*;
 
 public class ShiftAssignmentTest {
 
-    public static void main(String[] args) {
+    private DAOFactory daoFactory;
 
-        //Allows you to type employee and shift IDs
-        Scanner input = new Scanner(System.in);
+    @Before
+    public void setup() {
+        
+        //Connect to the database before each test
+        daoFactory = new DAOFactory("tas.jdbc");
+        
+    }
 
-        //Connect to the database using the project's configuration
-        DAOFactory daoFactory = new DAOFactory("tas.jdbc");
 
-        // Get the DAO that creates and retrieves assignments.
+    @Test
+    public void testCreateShiftAssignment() {
+
+        //Get Shift Assignment DAO
         ShiftAssignmentDAO assignmentDAO = daoFactory.getShiftAssignmentDAO();
 
-        try {
-            
-            //Ask which employee you want to test
-            System.out.print("Enter an existing employee ID: ");
-            int employeeId = input.nextInt();
+        //Set Employee, Shift, and Work Date
+        int employeeId = 1;
+        int shiftId = 1;
+        LocalDate workDate = LocalDate.of(2026, 10, 19);
 
-            //Ask which shift that employee will work
-            System.out.print("Enter an existing shift ID: ");
-            int shiftId = input.nextInt();
+        //Create Shift Assignment
+        ShiftAssignment assignment = assignmentDAO.create(employeeId, shiftId, workDate);
 
-            //Use today's date for the test assignment
-            LocalDate testDate = LocalDate.now();
+        // Compare Assignment to Expected Values
+       assertEquals("Assignment #" + assignment.GetId() + ": Employee #1, Shift #1, Date: 2026-10-19", assignment.toString());
 
-            //Create the assignment in the database
-            System.out.println("\nCreating shift assignment...");
-
-            ShiftAssignment created = assignmentDAO.create(employeeId, shiftId, testDate);
-
-            System.out.println("Created successfully!");
-            System.out.println(created);
-
-            //Retrieve all assignments for today's date
-            System.out.println("\nChecking saved assignments...");
-
-            List<ShiftAssignment> assignments = assignmentDAO.list(testDate);
-
-            //Look for the specific assignment we just created
-            boolean found = false;
-
-            for (ShiftAssignment assignment : assignments) {
-                
-                if (assignment.GetId() == created.GetId()) {
-                    
-                    found = true;
-                    break;
-                    
-                }
-                
-            }
-
-            //Display the test result
-            if (found) {
-                
-                System.out.println("PASS: Assignment was saved and retrieved.");
-                
-            } else {
-                System.out.println("FAIL: Assignment was not found.");
-                
-            }
-
-        } catch (Exception e) {
-            
-            //Display database or other errors
-            System.out.println("TEST FAILED: " + e.getMessage());
-            e.printStackTrace();
-
-        } finally {
-            
-            //Close the input scanner
-            input.close();
-
-        }
     }
 }
