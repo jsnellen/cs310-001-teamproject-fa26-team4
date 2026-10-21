@@ -6,7 +6,7 @@ package edu.jsu.mcis.cs310.tas_fa26;
 /**
  * <p>Represents a specific department within the organization.</p>
  *
- * @author 
+ * @author Rodney Hicks
  */
 public class Department {
     

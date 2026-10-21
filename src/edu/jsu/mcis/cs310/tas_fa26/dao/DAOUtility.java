@@ -17,7 +17,7 @@ import com.github.cliftonlabs.json_simple.*;
  * <p>Utility class providing static methods for JSON serialization and 
  * complex payroll calculations, such as total minutes and absenteeism.</p>
  *
- * @author 
+ * @author Rodney Hicks, Rylee Moore, 
  */
 public final class DAOUtility {
 

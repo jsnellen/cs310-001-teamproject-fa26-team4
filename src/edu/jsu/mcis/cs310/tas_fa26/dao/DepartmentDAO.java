@@ -13,7 +13,7 @@ import java.sql.SQLException;
 /**
  * <p>Data access object responsible for querying department records from the database.</p>
  *
- * @author 
+ * @author Rodney Hicks
  */
 public class DepartmentDAO {
      private static final String QUERY_FIND = "SELECT * FROM department WHERE id = ?";
