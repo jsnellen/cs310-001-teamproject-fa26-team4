@@ -1,9 +1,15 @@
+
 package edu.jsu.mcis.cs310.tas_fa26;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.DayOfWeek;
 
+/**
+ * <p>Represents a single time clock punch recorded by an employee at a terminal.</p>
+ *
+ * @author 
+ */
 public class Punch {
     
     //Create your variables
@@ -19,6 +25,14 @@ public class Punch {
     private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("EEE MM/dd/yyyy HH:mm:ss");
     
     //Create a new Punch that hasn't been saved yet
+
+    /**
+     * <p>Constructs a new, unrecorded Punch instance with the current timestamp.</p>
+     *
+     * @param terminalID the identifier of the terminal where the punch occurred
+     * @param badge      the employee badge used for the punch
+     * @param punchType  the type of event (e.g., CLOCK_IN, CLOCK_OUT)
+     */
     public Punch(int terminalID, Badge badge, EventType punchType){
         
         //New punch that doesn't have a databade ID yet
@@ -44,6 +58,16 @@ public class Punch {
     }
     
     //Create a Punch that already exists
+
+    /**
+     * <p>Constructs a Punch instance populated from existing database records.</p>
+     *
+     * @param id                the unique identifier for the punch
+     * @param terminalID        the identifier of the terminal where the punch occurred
+     * @param badge             the employee badge used for the punch
+     * @param originalTimeStamp the original recorded timestamp of the punch
+     * @param punchType         the type of event (e.g., CLOCK_IN, CLOCK_OUT)
+     */
     public Punch(int id, int terminalID, Badge badge, LocalDateTime originalTimeStamp, EventType punchType){
         
         //Stroe the database ID
@@ -69,35 +93,78 @@ public class Punch {
     }
     
     //Return all of the varibales you just made
+
+    /**
+     * <p>Retrieves the punch identifier.</p>
+     *
+     * @return the punch ID
+     */
     public Integer getID(){
         return id;
     }
     
+    /**
+     * <p>Retrieves the terminal identifier.</p>
+     *
+     * @return the terminal ID
+     */
     public Integer getTerminalID(){
         return terminalID;
     }
     
+    /**
+     * <p>Retrieves the employee badge associated with the punch.</p>
+     *
+     * @return the employee badge
+     */
     public Badge getBadge(){
         return badge;
     }
     
+    /**
+     * <p>Retrieves the original, unadjusted timestamp of the punch.</p>
+     *
+     * @return the original timestamp
+     */
     public LocalDateTime getOriginalTimeStamp(){
         return originalTimeStamp;
     }
     
+    /**
+     * <p>Retrieves the timestamp after shift rules have been applied.</p>
+     *
+     * @return the adjusted timestamp
+     */
     public LocalDateTime getAdjustedTimeStamp(){
         return adjustedTimeStamp;
     }
     
+    /**
+     * <p>Retrieves the type of punch event.</p>
+     *
+     * @return the punch type
+     */
     public EventType getPunchType(){
         return punchType;
     }
     
+    /**
+     * <p>Retrieves the type of adjustment applied to the punch.</p>
+     *
+     * @return the punch adjustment type
+     */
     public PunchAdjustmentType getAdjustmentType(){
         return adjustmentType;
     }
     
     //Adjust this punch according to the supplied shift rules
+
+    /**
+     * <p>Adjusts the punch timestamp according to the scheduled shift rules,
+     * including grace periods, docking penalties, and rounding intervals.</p>
+     *
+     * @param s the scheduled shift configuration to apply
+     */
     public void adjust(Shift s){
         
         LocalDateTime original = originalTimeStamp;
@@ -297,6 +364,12 @@ public class Punch {
     }
     
     //Create a readable String using the original timestamp
+
+    /**
+     * <p>Generates a formatted string of the original, unadjusted punch data.</p>
+     *
+     * @return a string containing the badge ID, punch type, and original timestamp
+     */
     public String printOriginal(){
         
         //Defines the date and time format
@@ -306,6 +379,11 @@ public class Punch {
         
     }
     
+    /**
+     * <p>Generates a formatted string of the adjusted punch data, including the adjustment type.</p>
+     *
+     * @return a string containing the badge ID, punch type, adjusted timestamp, and adjustment reason
+     */
     public String printAdjusted(){
         
         //Defines the date and time format
@@ -323,6 +401,12 @@ public class Punch {
     }
     
     //Use printOriginal() for default String
+
+    /**
+     * <p>Returns a string representation of the punch using the original timestamp.</p>
+     *
+     * @return a formatted string containing the original punch data
+     */
     @Override
     public String toString(){
         

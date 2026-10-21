@@ -1,3 +1,4 @@
+
 package edu.jsu.mcis.cs310.tas_fa26;
 
 import edu.jsu.mcis.cs310.tas_fa26.dao.DAOFactory;
@@ -8,14 +9,14 @@ import static org.junit.Assert.*;
 public class PunchFindTest {
 
     private DAOFactory daoFactory;
-
+   
     @Before
     public void setup() {
 
         daoFactory = new DAOFactory("tas.jdbc");
 
     }
-
+ 
     @Test
     public void testFindPunches1() {
 
@@ -34,7 +35,7 @@ public class PunchFindTest {
         assertEquals("#99F0C0FA CLOCK IN: SAT 08/18/2018 06:00:00", p3.printOriginal());
 
     }
-
+    
     @Test
     public void testFindPunches2() {
 
@@ -53,7 +54,7 @@ public class PunchFindTest {
         assertEquals("#FCE87D9F CLOCK OUT: MON 08/20/2018 17:30:00", p6.printOriginal());
 
     }
-    
+        
     @Test
     public void testFindPunches3() {
 

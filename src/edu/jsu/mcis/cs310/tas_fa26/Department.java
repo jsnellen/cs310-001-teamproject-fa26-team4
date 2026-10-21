@@ -1,14 +1,29 @@
+
 package edu.jsu.mcis.cs310.tas_fa26;
 
 //Create the class for Department
+
+/**
+ * <p>Represents a specific department within the organization.</p>
+ *
+ * @author 
+ */
 public class Department {
     
-    //Makeing the varibles
+    //Making the varibles
     private int id;
     private String description;
     private int terminalid;
     
-    //Makeing the varibles public and not priavte
+    //Making the varibles public and not priavte
+
+    /**
+     * <p>Constructs a new Department instance.</p>
+     *
+     * @param id          the unique identifier for the department
+     * @param description the name or description of the department
+     * @param terminalid  the identifier of the primary punch terminal for this department
+     */
     public Department(int id, String description, int terminalid) {
         this.id = id;
         this.description = description;
@@ -17,21 +32,45 @@ public class Department {
     }
 
     // Getter for ID
+
+    /**
+     * <p>Retrieves the department identifier.</p>
+     *
+     * @return the department ID
+     */
     public int getId(){
         return id;
     }
 
     //Getter for Description
+
+    /**
+     * <p>Retrieves the department name or description.</p>
+     *
+     * @return the department description
+     */
     public String getDescription(){
         return description;
     }
 
     //Getter for TerminlID
+
+    /**
+     * <p>Retrieves the terminal identifier associated with the department.</p>
+     *
+     * @return the terminal ID
+     */
     public int getTerminlid(){
         return terminalid;
     }
 
     //To override of the Stringbuilder to form the ID, Description, TerminID
+
+    /**
+     * <p>Returns a formatted string representation of the department.</p>
+     *
+     * @return a string containing the department ID, description, and terminal ID
+     */
  @Override
     public String toString() {
 

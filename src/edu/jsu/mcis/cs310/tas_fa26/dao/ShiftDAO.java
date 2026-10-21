@@ -6,6 +6,12 @@ import java.sql.*;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * <p>Data access object responsible for querying shift schedule definitions 
+ * from the database.</p>
+ *
+ * @author 
+ */
 public class ShiftDAO {
     
     //Find a shift using the numeric ID
@@ -23,6 +29,13 @@ public class ShiftDAO {
     }
     
     //Find the Shift using its databaseID
+
+    /**
+     * <p>Retrieves a shift record using its numeric identifier.</p>
+     *
+     * @param id the numeric ID of the shift schedule to query
+     * @return the matching Shift object, or null if no record exists
+     */
     public Shift find(int id){
         
         Shift shift = null;
@@ -116,6 +129,13 @@ public class ShiftDAO {
     
     
     //Find the shift assigned to employee's badge
+
+    /**
+     * <p>Retrieves the default shift schedule assigned to a specific employee's badge.</p>
+     *
+     * @param badge the Badge object assigned to the employee
+     * @return the assigned Shift object, or null if no record exists
+     */
     public Shift find(Badge badge){
 
         Shift shift = null;

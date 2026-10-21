@@ -1,12 +1,13 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package edu.jsu.mcis.cs310.tas_fa26.dao;
+
 import edu.jsu.mcis.cs310.tas_fa26.*;
 import java.sql.*;
 import java.time.LocalDateTime;
+
 /**
+ * <p>Data access object responsible for querying employee records and assembling 
+ * full Employee objects (including their Badge, Department, and Shift).</p>
  *
  * @author paris
  */
@@ -29,7 +30,13 @@ public class EmployeeDAO {
 
 
     // Finds an employee in the database using the employee's ID
-    
+
+    /**
+     * <p>Retrieves an employee record using their numeric identifier.</p>
+     *
+     * @param id the numeric ID of the employee to query
+     * @return the fully assembled Employee object, or null if no record exists
+     */
     
     public Employee find(int id) {
     Employee employee = null;
@@ -118,7 +125,12 @@ employee = new Employee(id, firstname, middlename, lastname,
 
         // Finds an employee by badge, then uses the employee ID to retrieve the full employee
 
-
+    /**
+     * <p>Retrieves an employee record using their associated badge.</p>
+     *
+     * @param badge the Badge object assigned to the employee
+     * @return the fully assembled Employee object, or null if no record exists
+     */
     public Employee find(Badge badge) {
 
     Employee employee = null;

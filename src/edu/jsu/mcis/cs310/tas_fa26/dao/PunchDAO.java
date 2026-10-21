@@ -8,7 +8,12 @@ import java.sql.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
-
+/**
+ * <p>Data access object responsible for creating, validating, and querying 
+ * employee time clock punches in the database.</p>
+ *
+ * @author 
+ */
 public class PunchDAO {
     
     //Finds a punch using its database ID
@@ -30,6 +35,13 @@ public class PunchDAO {
     }
     
     //Finds an existing Punch using its database ID
+
+    /**
+     * <p>Retrieves a punch record using its unique database identifier.</p>
+     *
+     * @param id the numeric ID of the punch to query
+     * @return the matching Punch object, or null if no record exists
+     */
     public Punch find(int id){
         
         Punch punch = null;
@@ -203,6 +215,13 @@ public class PunchDAO {
         return null;
     }
     
+    /**
+     * <p>Records a new punch in the database if the terminal ID matches the 
+     * employee's authorized department terminal.</p>
+     *
+     * @param punch the unrecorded Punch object to save
+     * @return the newly generated database ID of the punch, or 0 if unauthorized/failed
+     */
     public int create(Punch punch) {
 
     int punchID = 0;
@@ -306,6 +325,14 @@ public class PunchDAO {
     }
     
     //Retrieve every punch for a badge on a particular date
+
+    /**
+     * <p>Retrieves a chronological list of all punches for a specific employee on a given date.</p>
+     *
+     * @param badge the employee's badge to query
+     * @param date  the target date to retrieve punches for
+     * @return an ArrayList of matching Punch objects
+     */
     public ArrayList<Punch> list(Badge badge, LocalDate date) {
 
     //Store the matching punches in timestamp order
@@ -353,6 +380,15 @@ public class PunchDAO {
     }
         
     //Retrieve every punch for a badge between two dates, inclusive
+
+    /**
+     * <p>Retrieves a chronological list of all punches for a specific employee across a date range.</p>
+     *
+     * @param badge the employee's badge to query
+     * @param begin the start date of the target range (inclusive)
+     * @param end   the end date of the target range (inclusive)
+     * @return an ArrayList of matching Punch objects within the time frame
+     */
     public ArrayList<Punch> list(Badge badge, LocalDate begin, LocalDate end) {
 
         //Store punches in chronological order

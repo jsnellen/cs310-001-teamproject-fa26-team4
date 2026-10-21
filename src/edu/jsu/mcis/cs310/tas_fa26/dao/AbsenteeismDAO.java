@@ -1,10 +1,6 @@
 
 package edu.jsu.mcis.cs310.tas_fa26.dao;
 
-/**
- *
- * @author chandler
- */
 
 import edu.jsu.mcis.cs310.tas_fa26.Absenteeism;
 import edu.jsu.mcis.cs310.tas_fa26.Employee;
@@ -17,6 +13,12 @@ import java.time.DayOfWeek;
 import java.time.temporal.TemporalAdjusters;
 import java.math.BigDecimal;
 
+/**
+ * <p>Data access object responsible for querying, creating, and updating 
+ * absenteeism records in the database.</p>
+ *
+ * @author Chandler , paris
+ */
 public class AbsenteeismDAO {
     
     // SQL Queries
@@ -26,11 +28,24 @@ public class AbsenteeismDAO {
     // DAO Factory
     private final DAOFactory daoFactory;
 
+    /**
+     * <p>Constructs a new AbsenteeismDAO instance.</p>
+     *
+     * @param daoFactory the factory providing database connectivity
+     */
     public AbsenteeismDAO(DAOFactory daoFactory) {
         this.daoFactory = daoFactory;
     }
 
     // Retrieve a Record
+
+    /**
+     * <p>Retrieves an absenteeism record for a specific employee and pay period.</p>
+     *
+     * @param e         the employee whose absenteeism record is being queried
+     * @param payPeriod a date within the pay period to query
+     * @return the matching Absenteeism record, or null if no record exists
+     */
     public Absenteeism find(Employee e, LocalDate payPeriod) {
         Absenteeism absenteeism = null;
         PreparedStatement ps = null;
@@ -71,6 +86,13 @@ public class AbsenteeismDAO {
     }
 
     // Create or Update a Record
+
+    /**
+     * <p>Creates a new absenteeism record in the database, or updates the existing 
+     * percentage if a record for the employee and pay period already exists.</p>
+     *
+     * @param a the absenteeism record to save or update
+     */
     public void create(Absenteeism a) {
         PreparedStatement ps = null;
 

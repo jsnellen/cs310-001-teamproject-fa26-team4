@@ -1,3 +1,4 @@
+
 package edu.jsu.mcis.cs310.tas_fa26;
 
 import edu.jsu.mcis.cs310.tas_fa26.dao.DAOFactory;
@@ -9,14 +10,14 @@ import static org.junit.Assert.*;
 public class PunchAdjustTest {
 
     private DAOFactory daoFactory;
-
+    
     @Before
     public void setup() {
 
         daoFactory = new DAOFactory("tas.jdbc");
 
     }
-
+    
     @Test
     public void testAdjustPunchesShift1Weekday() {
 
@@ -54,7 +55,7 @@ public class PunchAdjustTest {
         assertEquals("#28DC3FB8 CLOCK OUT: FRI 09/07/2018 15:30:00 (Shift Stop)", p4.printAdjusted());
 
     }
-
+    
     @Test
     public void testAdjustPunchesShift1Weekend() {
 
@@ -82,7 +83,7 @@ public class PunchAdjustTest {
         assertEquals("#F1EE0555 CLOCK OUT: SAT 08/11/2018 12:00:00 (Interval Round)", p2.printAdjusted());
 
     }
-
+   
     @Test
     public void testAdjustPunchesShift2Weekday() {
 
@@ -110,7 +111,7 @@ public class PunchAdjustTest {
         assertEquals("#08D01475 CLOCK OUT: TUE 09/18/2018 21:30:00 (None)", p2.printAdjusted());
 
     }
-
+   
     @Test
     public void testAdjustPunchesShift2Weekend() {
 
@@ -138,7 +139,7 @@ public class PunchAdjustTest {
         assertEquals("#08D01475 CLOCK OUT: SAT 09/22/2018 12:00:00 (Interval Round)", p2.printAdjusted());
 
     }
-
+   
     @Test
     public void testAdjustPunchesShift1SpecialCases() {
 

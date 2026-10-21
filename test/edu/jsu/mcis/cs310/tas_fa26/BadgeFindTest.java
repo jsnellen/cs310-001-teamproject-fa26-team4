@@ -1,3 +1,4 @@
+
 package edu.jsu.mcis.cs310.tas_fa26;
 
 import edu.jsu.mcis.cs310.tas_fa26.dao.BadgeDAO;
@@ -8,14 +9,14 @@ import static org.junit.Assert.*;
 public class BadgeFindTest {
 
     private DAOFactory daoFactory;
-
+    
     @Before
     public void setup() {
 
         daoFactory = new DAOFactory("tas.jdbc");
 
     }
-
+    
     @Test
     public void testFindBadge1() {
         
@@ -30,7 +31,7 @@ public class BadgeFindTest {
         assertEquals("#12565C60 (Chapman, Joshua E)", b1.toString());
 
     }
-
+   
     @Test
     public void testFindBadge2() {
         
@@ -45,7 +46,7 @@ public class BadgeFindTest {
         assertEquals("#08D01475 (Littell, Amie D)", b2.toString());
 
     }
-    
+        
     @Test
     public void testFindBadge3() {
         

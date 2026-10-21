@@ -1,3 +1,4 @@
+
 package edu.jsu.mcis.cs310.tas_fa26;
 
 import edu.jsu.mcis.cs310.tas_fa26.dao.DAOFactory;
@@ -8,14 +9,14 @@ import static org.junit.Assert.*;
 public class DepartmentFindTest {
 
     private DAOFactory daoFactory;
-
+   
     @Before
     public void setup() {
 
         daoFactory = new DAOFactory("tas.jdbc");
 
     }
-
+    
     @Test
     public void testFindDepartment1() {
 
@@ -30,7 +31,7 @@ public class DepartmentFindTest {
         assertEquals("#1 (Assembly), Terminal ID: 103", d1.toString());
 
     }
-
+   
     @Test
     public void testFindDepartment2() {
 
@@ -45,7 +46,7 @@ public class DepartmentFindTest {
         assertEquals("#6 (Office), Terminal ID: 102", d2.toString());
 
     }
-
+   
     @Test
     public void testFindDepartment3() {
 

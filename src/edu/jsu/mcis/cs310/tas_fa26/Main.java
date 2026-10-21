@@ -1,14 +1,22 @@
+
 package edu.jsu.mcis.cs310.tas_fa26;
 
 import edu.jsu.mcis.cs310.tas_fa26.dao.BadgeDAO;
 import edu.jsu.mcis.cs310.tas_fa26.dao.DAOFactory;
-import java.time.*;
-import java.util.*;
-import java.time.temporal.ChronoUnit;
-import java.time.format.DateTimeFormatter;
 
+
+/**
+ * <p>The primary execution and testing class for the Time and Attendance System.</p>
+ *
+ * @author 
+ */
 public class Main {
 
+    /**
+     * <p>The main entry point for testing database connectivity and data access objects.</p>
+     *
+     * @param args the command-line arguments
+     */
     public static void main(String[] args) {
         
         // Test Database Connectivity.  First, get DAO objects ...

@@ -1,3 +1,4 @@
+
 package edu.jsu.mcis.cs310.tas_fa26;
 
 import edu.jsu.mcis.cs310.tas_fa26.dao.PunchDAO;
@@ -23,7 +24,7 @@ public class AbsenteeismTest {
         daoFactory = new DAOFactory("tas.jdbc");
 
     }
-    
+       
     @Test
     public void testAbsenteeismShift1Weekday() {
         
@@ -70,7 +71,7 @@ public class AbsenteeismTest {
         assertEquals("#28DC3FB8 (Pay Period Starting 09-02-2018): 2.50%", a2.toString());
         
     }
-    
+        
     @Test
     public void testAbsenteeismShift1Weekend() {
         
@@ -117,7 +118,7 @@ public class AbsenteeismTest {
         assertEquals("#F1EE0555 (Pay Period Starting 08-05-2018): -20.00%", a2.toString());
         
     }
-    
+        
     @Test
     public void testAbsenteeismShift2Weekend() {
         

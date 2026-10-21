@@ -1,8 +1,14 @@
+
 package edu.jsu.mcis.cs310.tas_fa26.dao;
 
 import edu.jsu.mcis.cs310.tas_fa26.Badge;
 import java.sql.*;
 
+/**
+ * <p>Data access object responsible for querying badge records from the database.</p>
+ *
+ * @author 
+ */
 public class BadgeDAO {
 
     private static final String QUERY_FIND = "SELECT * FROM badge WHERE id = ?";
@@ -15,6 +21,12 @@ public class BadgeDAO {
 
     }
 
+    /**
+     * <p>Retrieves a badge record using its unique identifier.</p>
+     *
+     * @param id the unique alphanumeric identifier of the badge to query
+     * @return the matching Badge object, or null if no record exists
+     */
     public Badge find(String id) {
 
         Badge badge = null;

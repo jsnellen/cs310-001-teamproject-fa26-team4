@@ -6,7 +6,6 @@ import edu.jsu.mcis.cs310.tas_fa26.Shift;
 import edu.jsu.mcis.cs310.tas_fa26.EventType;
 
 import java.time.*;
-import java.time.temporal.ChronoUnit;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.math.BigDecimal;
@@ -14,9 +13,24 @@ import java.math.RoundingMode;
 
 import com.github.cliftonlabs.json_simple.*;
 
+/**
+ * <p>Utility class providing static methods for JSON serialization and 
+ * complex payroll calculations, such as total minutes and absenteeism.</p>
+ *
+ * @author 
+ */
 public final class DAOUtility {
 
     // Calculate the total minutes worked.
+
+    /**
+     * <p>Calculates the total valid minutes worked in a single day, 
+     * accounting for lunch deductions if the threshold is met.</p>
+     *
+     * @param dailypunchlist a chronologically ordered list of punches for a single day
+     * @param shift          the shift schedule defining lunch rules and thresholds
+     * @return the total number of valid minutes worked
+     */
     public static int calculateTotalMinutes(
             ArrayList<Punch> dailypunchlist, Shift shift) {
 
@@ -57,6 +71,13 @@ public final class DAOUtility {
     }
 
     // Convert an adjusted daily punch list into JSON.
+
+    /**
+     * <p>Serializes a list of daily punches into a JSON-formatted string.</p>
+     *
+     * @param dailyPunchList the list of Punch objects to serialize
+     * @return a JSON string representation of the punch data
+     */
     public static String getPunchListAsJSON(
             ArrayList<Punch> dailyPunchList) {
 
@@ -106,6 +127,14 @@ public final class DAOUtility {
     }
 
     // Calculate absenteeism for the pay period.
+
+    /**
+     * <p>Calculates the absenteeism percentage for an employee over a full pay period.</p>
+     *
+     * @param punchlist a chronologically ordered list of punches for the pay period
+     * @param s         the assigned shift schedule defining required hours
+     * @return the calculated absenteeism percentage
+     */
     public static BigDecimal calculateAbsenteeism(
             ArrayList<Punch> punchlist, Shift s) {
 
@@ -164,6 +193,14 @@ public final class DAOUtility {
     }
 
     // Encode a pay-period punch list and totals as JSON.
+
+    /**
+     * <p>Serializes a pay period punch list, total minutes, and absenteeism data into a single JSON string.</p>
+     *
+     * @param punchlist the list of Punch objects for the pay period
+     * @param shift     the assigned shift schedule
+     * @return a JSON string containing the punch list and calculated payroll totals
+     */
     public static String getPunchListPlusTotalsAsJSON(
             ArrayList<Punch> punchlist, Shift shift) {
 

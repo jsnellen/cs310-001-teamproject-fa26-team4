@@ -6,6 +6,12 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * <p>Data access object responsible for creating and retrieving shift assignment 
+ * records for employees on specific dates.</p>
+ *
+ * @author 
+ */
 public class ShiftAssignmentDAO {
     
      //Store the DAOFactory, which provides access to the database connection
@@ -19,6 +25,15 @@ public class ShiftAssignmentDAO {
     }
     
     //Create a new assignment in the database
+
+    /**
+     * <p>Creates and saves a new shift assignment in the database.</p>
+     *
+     * @param employeeId the numeric ID of the assigned employee
+     * @param shiftId    the numeric ID of the shift schedule to assign
+     * @param workDate   the specific calendar date the employee is scheduled to work
+     * @return the generated ShiftAssignment object, containing its new database ID
+     */
     public ShiftAssignment create(int employeeId, int shiftId, LocalDate workDate){
         
         String sql = "INSERT INTO shift_assignment " + "(employeeid, shiftid, workdate) VALUES (?, ?, ?)";
@@ -62,6 +77,13 @@ public class ShiftAssignmentDAO {
     }
     
     //Retrieves all assignments scheduled for a specific date and returns a list of ShiftAssignment objects
+
+    /**
+     * <p>Retrieves all shift assignments active on a given date, ordered by employee ID.</p>
+     *
+     * @param workDate the target date to query assignments for
+     * @return a List of ShiftAssignment objects, or an empty list if none exist
+     */
     public List<ShiftAssignment> list(LocalDate workDate){
         
         //Create an empty list to hold the assignments we retrieve

@@ -1,3 +1,4 @@
+
 package edu.jsu.mcis.cs310.tas_fa26.dao;
 
 //All of the imports I used
@@ -8,6 +9,12 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 //This is creating the Department DAO Class
+
+/**
+ * <p>Data access object responsible for querying department records from the database.</p>
+ *
+ * @author 
+ */
 public class DepartmentDAO {
      private static final String QUERY_FIND = "SELECT * FROM department WHERE id = ?";
      
@@ -21,11 +28,25 @@ public class DepartmentDAO {
     }
 
     // Find by department ID
+
+    /**
+     * <p>Retrieves a department record using its unique numeric identifier.</p>
+     *
+     * @param id the numeric ID of the department to query
+     * @return the matching Department object, or null if no record exists
+     */
     public Department find(int id) {
         return runQuery(QUERY_FIND, String.valueOf(id), true);
     }
 
     // Find by dapartment
+
+    /**
+     * <p>Retrieves a department record using its textual description.</p>
+     *
+     * @param department a Department object containing the target description
+     * @return the matching Department object, or null if no record exists
+     */
     public Department find(Department department) {
         return runQuery(QUERY_FIND_BY_DESCRIPTION, department.getDescription(), false);
     }

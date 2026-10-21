@@ -1,12 +1,11 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package edu.jsu.mcis.cs310.tas_fa26;
+
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 /**
+ * <p>Represents an employee, storing their personal details, active status, and organizational assignments.</p>
  *
  * @author paris
  */
@@ -28,7 +27,19 @@ public class Employee {
     
     // Creates an employee object using information from the database 
     
-    
+    /**
+     * <p>Constructs a new Employee instance.</p>
+     *
+     * @param id          the unique numeric identifier for the employee
+     * @param firstname   the employee's first name
+     * @param middlename  the employee's middle name
+     * @param lastname    the employee's last name
+     * @param active      the timestamp indicating when the employee became active
+     * @param badge       the badge assigned to the employee
+     * @param department  the department to which the employee is assigned
+     * @param shift       the shift schedule assigned to the employee
+     * @param type        the employment type designation (e.g., full-time, part-time)
+     */
     public Employee(int id, String firstname, String middlename, String lastname, 
             LocalDateTime active, Badge badge, Department department, Shift shift, EmployeeType type) {
         
@@ -46,44 +57,96 @@ public class Employee {
 
 // Getters for employee's information
 
+    /**
+     * <p>Retrieves the employee identifier.</p>
+     *
+     * @return the employee ID
+     */
+
     public int getID() {
         return id;
     }
     
+    /**
+     * <p>Retrieves the employee's first name.</p>
+     *
+     * @return the first name
+     */
     public String getFirstname() {
         return firstname;
     }
     
+    /**
+     * <p>Retrieves the employee's middle name.</p>
+     *
+     * @return the middle name
+     */
     public String getMiddlename(){
         return middlename;
     }
     
+    /**
+     * <p>Retrieves the employee's last name.</p>
+     *
+     * @return the last name
+     */
     public String getLastname() {
         return lastname;
     }
     
+    /**
+     * <p>Retrieves the active timestamp for the employee.</p>
+     *
+     * @return the active timestamp
+     */
     public LocalDateTime getActive() {
         return active; 
     }
     
+    /**
+     * <p>Retrieves the assigned security badge.</p>
+     *
+     * @return the employee badge
+     */
     public Badge getBadge() {
         return badge;
     }
     
+    /**
+     * <p>Retrieves the assigned department.</p>
+     *
+     * @return the department
+     */
     public Department getDepartment () {
         return department;
     }
     
+    /**
+     * <p>Retrieves the assigned working shift.</p>
+     *
+     * @return the shift
+     */
     public Shift getShift() {
         return shift;
     }
     
+    /**
+     * <p>Retrieves the employment type categorization.</p>
+     *
+     * @return the employee type
+     */
     public EmployeeType getType() {
         return type;
     }
     
     
     // Formats the employee's information for required TAS display 
+
+    /**
+     * <p>Returns a formatted string representation of the employee's core data.</p>
+     *
+     * @return a string containing the employee ID, full name, badge ID, type, department, and active date
+     */
     
     @Override
     public String toString() {

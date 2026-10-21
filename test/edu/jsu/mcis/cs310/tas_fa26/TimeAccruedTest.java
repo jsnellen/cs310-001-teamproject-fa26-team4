@@ -1,3 +1,4 @@
+
 package edu.jsu.mcis.cs310.tas_fa26;
 
 import edu.jsu.mcis.cs310.tas_fa26.dao.DAOFactory;
@@ -11,14 +12,14 @@ import static org.junit.Assert.*;
 public class TimeAccruedTest {
 
     private DAOFactory daoFactory;
-
+    
     @Before
     public void setup() {
 
         daoFactory = new DAOFactory("tas.jdbc");
 
     }
-
+    
     @Test
     public void testMinutesAccruedShift1Weekday() {
         
@@ -48,7 +49,7 @@ public class TimeAccruedTest {
         assertEquals(480, m);
 
     }
-
+    
     @Test
     public void testMinutesAccruedShift1WeekdayWithTimeout() {
         
@@ -78,7 +79,7 @@ public class TimeAccruedTest {
         assertEquals(0, m);
 
     }
-
+    
     @Test
     public void testMinutesAccruedShift1Weekend() {
         
@@ -108,7 +109,7 @@ public class TimeAccruedTest {
         assertEquals(360, m);
 
     }
-
+    
     @Test
     public void testMinutesAccruedShift2Weekday() {
         

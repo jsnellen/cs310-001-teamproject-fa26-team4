@@ -1,3 +1,4 @@
+
 package edu.jsu.mcis.cs310.tas_fa26;
 
 import edu.jsu.mcis.cs310.tas_fa26.dao.BadgeDAO;
@@ -9,14 +10,14 @@ import static org.junit.Assert.*;
 public class ShiftFindTest {
 
     private DAOFactory daoFactory;
-
+    
     @Before
     public void setup() {
 
         daoFactory = new DAOFactory("tas.jdbc");
 
     }
-
+    
     @Test
     public void testFindShiftByID1() {
 
@@ -35,7 +36,7 @@ public class ShiftFindTest {
         assertEquals("Shift 1 Early Lunch: 07:00 - 15:30 (510 minutes); Lunch: 11:30 - 12:00 (30 minutes)", s3.toString());
 
     }
-
+    
     @Test
     public void testFindShiftByBadge1() {
 

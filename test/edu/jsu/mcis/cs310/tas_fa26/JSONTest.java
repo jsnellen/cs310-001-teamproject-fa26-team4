@@ -1,3 +1,4 @@
+
 package edu.jsu.mcis.cs310.tas_fa26;
 
 import edu.jsu.mcis.cs310.tas_fa26.dao.BadgeDAO;
@@ -13,14 +14,14 @@ import com.github.cliftonlabs.json_simple.*;
 public class JSONTest {
 
     private DAOFactory daoFactory;
-
+   
     @Before
     public void setup() {
 
         daoFactory = new DAOFactory("tas.jdbc");
 
     }
-
+   
     @Test
     public void testJSONShift1Weekday() {
 
@@ -61,7 +62,7 @@ public class JSONTest {
         }
 
     }
-
+   
     @Test
     public void testJSONShift1Weekend() {
 
@@ -103,7 +104,7 @@ public class JSONTest {
         }
 
     }
-
+   
     @Test
     public void testJSONShift2Weekday() {
 
