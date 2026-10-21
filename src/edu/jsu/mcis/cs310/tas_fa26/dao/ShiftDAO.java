@@ -10,7 +10,7 @@ import java.util.Map;
  * <p>Data access object responsible for querying shift schedule definitions 
  * from the database.</p>
  *
- * @author 
+ * @author Rylee Moore
  */
 public class ShiftDAO {
     

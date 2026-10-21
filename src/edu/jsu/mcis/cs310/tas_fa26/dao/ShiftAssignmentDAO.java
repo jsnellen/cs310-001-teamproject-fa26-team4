@@ -10,7 +10,7 @@ import java.util.List;
  * <p>Data access object responsible for creating and retrieving shift assignment 
  * records for employees on specific dates.</p>
  *
- * @author 
+ * @author Rylee Moore
  */
 public class ShiftAssignmentDAO {
     

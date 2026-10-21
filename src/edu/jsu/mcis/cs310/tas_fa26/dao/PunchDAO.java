@@ -12,7 +12,7 @@ import java.util.ArrayList;
  * <p>Data access object responsible for creating, validating, and querying 
  * employee time clock punches in the database.</p>
  *
- * @author 
+ * @author Rylee Moore
  */
 public class PunchDAO {
     

@@ -6,7 +6,7 @@ import java.time.LocalDate;
 /**
  * <p>Represents a specific shift assignment for an employee on a given date.</p>
  *
- * @author 
+ * @author Rylee Moore
  */
 public class ShiftAssignment {
     

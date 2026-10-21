@@ -8,7 +8,7 @@ import java.time.DayOfWeek;
 /**
  * <p>Represents a single time clock punch recorded by an employee at a terminal.</p>
  *
- * @author 
+ * @author Rylee Moore
  */
 public class Punch {
     

@@ -9,7 +9,7 @@ import java.util.Map;
  * <p>Represents a working shift schedule, detailing expected start/stop times, 
  * lunch breaks, and automated time clock adjustment rules.</p>
  *
- * @author 
+ * @author Rylee Moore
  */
 public class Shift {
     
