@@ -73,7 +73,7 @@ public class ShiftAssignmentDAO {
         }
         
         //Reached only if the INSERT succeeded but no generated ID was found
-        throw new DAOException("COuld not create shift assignment.");
+        throw new DAOException("Could not create shift assignment.");
     }
     
     //Retrieves all assignments scheduled for a specific date and returns a list of ShiftAssignment objects
