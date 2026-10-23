@@ -16,7 +16,7 @@ public class CreateShiftAssignmentTable {
     private static final String SERVER_URL =
             "jdbc:mysql://localhost:3306/tas_fa26_v1";
 
-    private static final String USERNAME = "tas_fa26_user";
+    private static final String USERNAME = "root";
     private static final String PASSWORD = "CS488";
     
 
