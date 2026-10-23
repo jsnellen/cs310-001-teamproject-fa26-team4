@@ -34,7 +34,7 @@ public class ScheduleTest {
 	    System.out.println("3. Display schedule for one date");
 	    System.out.println("4. Clear the schedule");
 	    System.out.println("5. Exit");
-	    System.out.println("Choose and option: ");
+	    System.out.println("Choose an option: ");
 	    
 	    String choice = input.nextLine().trim();
 	    
@@ -44,7 +44,7 @@ public class ScheduleTest {
 		    try{
 			
 			//Ask which employee will work
-			System.out.print("Enter employee ID:");
+			System.out.print("Enter employee ID: ");
 			int employeeId = Integer.parseInt(input.nextLine().trim());
 			
 			//Verify that the employee exists
