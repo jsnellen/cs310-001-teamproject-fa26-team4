@@ -45,7 +45,7 @@ public class Punch {
         this.badge = badge;
         
         //Use current system time as the original timestamp
-        this.originalTimeStamp = LocalDateTime.now();
+        this.originalTimeStamp = LocalDateTime.now().withNano(0);
         
         //An adjusted timestamp doesn't exist yet
         this.adjustedTimeStamp = null;
