@@ -44,7 +44,7 @@ public class ScheduleEntry {
     @Override
     public String toString(){
 	
-	return "Employee #" + employeeId + " | Shift #" + shiftId + " | Date :" + workDate;
+	return "Employee #" + employeeId + " | Shift #" + shiftId + " | Date: " + workDate;
 	
     }
     
