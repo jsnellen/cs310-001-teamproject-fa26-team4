@@ -4,6 +4,9 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+
+//Author: Rylee Moore
+
 public class Schedule {
     
     //Store all of the schedule entries in memory
