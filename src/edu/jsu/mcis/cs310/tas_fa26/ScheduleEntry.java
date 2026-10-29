@@ -2,6 +2,9 @@ package edu.jsu.mcis.cs310.tas_fa26;
 
 import java.time.LocalDate;
 
+
+//Author: Rylee Moore
+
 public class ScheduleEntry {
     
     //The database ID of the employee assigned to the shift
