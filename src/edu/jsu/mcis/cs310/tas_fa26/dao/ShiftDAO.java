@@ -10,12 +10,14 @@ import java.util.Map;
  * <p>Data access object responsible for querying shift schedule definitions 
  * from the database.</p>
  *
- * @author Rylee Moore
+ * @author Rylee Moore, Chandler Long
  */
 public class ShiftDAO {
     
     //Find a shift using the numeric ID
-    private static final String QUERY_FIND = "SELECT * FROM shift WHERE id = ?";
+    private static final String QUERY_FIND = "SELECT shift.id, shift.description, ds.shiftstart, ds.shiftstop, ds.roundinterval, " + 
+            "ds.graceperiod, ds.dockpenalty, ds.lunchstart, ds.lunchstop, ds.lunchthreshold FROM shift JOIN dailyschedule ds ON " +
+            "shift.dailyscheduleid = ds.id WHERE shift.id = ?";
     
     //Find an employee's shift ID using their badge ID
     private static final String QUERY_FIND_BY_BADGE = "SELECT shiftID FROM employee WHERE badgeID = ?";
@@ -73,21 +75,21 @@ public class ShiftDAO {
                         
                         values.put("description", rs.getString("description"));
                         
-                        values.put("shiftStart", rs.getTime("shiftStart").toLocalTime().toString());
+                        values.put("shiftStart", rs.getTime("shiftstart").toLocalTime().toString());
                         
-                        values.put("shiftStop", rs.getTime("shiftStop").toLocalTime().toString());
+                        values.put("shiftStop", rs.getTime("shiftstop").toLocalTime().toString());
                         
-                        values.put("roundInterval", String.valueOf(rs.getInt("roundInterval")));
+                        values.put("roundInterval", String.valueOf(rs.getInt("roundinterval")));
                         
-                        values.put("gracePeriod", String.valueOf(rs.getInt("gracePeriod")));
+                        values.put("gracePeriod", String.valueOf(rs.getInt("graceperiod")));
                         
-                        values.put("dockPenalty", String.valueOf(rs.getInt("dockPenalty")));
+                        values.put("dockPenalty", String.valueOf(rs.getInt("dockpenalty")));
                         
-                        values.put("lunchStart", rs.getTime("lunchStart").toLocalTime().toString());
+                        values.put("lunchStart", rs.getTime("lunchstart").toLocalTime().toString());
                         
-                        values.put("lunchStop", rs.getTime("lunchStop").toLocalTime().toString());
+                        values.put("lunchStop", rs.getTime("lunchstop").toLocalTime().toString());
                         
-                        values.put("lunchThreshold", String.valueOf(rs.getInt("lunchThreshold")));
+                        values.put("lunchThreshold", String.valueOf(rs.getInt("lunchthreshold")));
                         
                         //Create the Shift object using the database values
                         shift = new Shift(values);

@@ -17,7 +17,7 @@ import com.github.cliftonlabs.json_simple.*;
  * <p>Utility class providing static methods for JSON serialization and 
  * complex payroll calculations, such as total minutes and absenteeism.</p>
  *
- * @author Rodney Hicks, Rylee Moore, 
+ * @author Rodney Hicks, Rylee Moore, Chandler Long
  */
 public final class DAOUtility {
 
@@ -262,7 +262,7 @@ public final class DAOUtility {
                 "absenteeism",
                 calculateAbsenteeism(punchlist, shift)
                         .setScale(2, RoundingMode.HALF_UP)
-                        .toPlainString());
+                        .toPlainString() + "%");
 
         return Jsoner.serialize(json);
     }
