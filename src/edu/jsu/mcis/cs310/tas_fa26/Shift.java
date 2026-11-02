@@ -3,12 +3,14 @@ package edu.jsu.mcis.cs310.tas_fa26;
 
 import java.time.LocalTime;
 import java.util.Map;
+import java.time.DayOfWeek;
+import java.util.HashMap;
 
 /**
  * <p>Represents a working shift schedule, detailing expected start/stop times, 
  * lunch breaks, and automated time clock adjustment rules.</p>
  *
- * @author Rylee Moore, Chandler Long
+ * @author Rylee Moore, Chandler Long, Rodney Hicks
  */
 public class Shift {
     
@@ -16,6 +18,7 @@ public class Shift {
     private Integer id;
     private String description;
     private DailySchedule defaultschedule;
+    private final HashMap<String, DailySchedule> dailySchedules = new HashMap<>();
     
     //Create a Shift using values that are gonna be stored in Maps
 
@@ -33,6 +36,13 @@ public class Shift {
         this.description = values.get("description");
         
         this.defaultschedule = new DailySchedule(values);
+        
+        // Create a schedule for each weekday
+        for(int day = 1; day<= 5; day++){
+            
+            String dayKey = String.valueOf(day);
+            dailySchedules.put(dayKey, new DailySchedule(values));
+        }
     }
     
     //Return all of the variables you made
@@ -69,6 +79,26 @@ public class Shift {
      *
      * @return the shift start time
      */
+    
+    //Return the schedule for a specific day
+    public DailySchedule getDailySchedule(DayOfWeek day){
+
+    //Convert the day into a key for the HashMap
+    String dayKey = String.valueOf(day.getValue());
+
+    //Return the schedule for that day
+    //If no schedule is found, use the default schedule
+    return dailySchedules.getOrDefault(
+        dayKey, defaultschedule
+    );
+}
+    // Changes the day of teh schedule that is needed to be diffrent
+    public void setDailySchedule(
+                DayOfWeek day, DailySchedule schedule){
+        
+            String dayKey = String.valueOf(day.getValue());
+            dailySchedules.put(dayKey,schedule);
+    }
     public LocalTime getShiftStart(){
         return (defaultschedule != null) ? defaultschedule.getShiftStart() : null;
     }
