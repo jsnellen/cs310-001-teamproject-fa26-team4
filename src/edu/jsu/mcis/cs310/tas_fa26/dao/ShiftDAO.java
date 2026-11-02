@@ -33,7 +33,7 @@ public class ShiftDAO {
         "ds.lunchstart, ds.lunchstop, ds.lunchthreshold " + "FROM scheduleoverride so " + "JOIN dailyschedule ds ON so.dailyscheduleid = ds.id " +
         "WHERE (so.badgeid IS NULL OR so.badgeid = ?) " + "AND so.`start` < ? " + "AND (so.`end` IS NULL OR so.`end` >= ?) " + "ORDER BY " +
         "CASE WHEN so.`end` IS NULL THEN 0 ELSE 1 END, " + "CASE WHEN so.badgeid IS NULL THEN 0 ELSE 1 END, " + "so.`start`, so.id";
-    
+
     
     //Provide the database connection
     private final DAOFactory daofactory;
@@ -363,4 +363,4 @@ private DailySchedule createDailySchedule(ResultSet rs)
 }
     
 }
-
+  

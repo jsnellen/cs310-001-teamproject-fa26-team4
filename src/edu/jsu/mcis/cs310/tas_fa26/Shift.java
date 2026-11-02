@@ -37,13 +37,14 @@ public class Shift {
         
         this.defaultschedule = new DailySchedule(values);
         
-        // Create a schedule for each weekday
-        for(int day = 1; day<= 5; day++){
-            
-            String dayKey = String.valueOf(day);
-            dailySchedules.put(dayKey, new DailySchedule(values));
-        }
+       // Create a schedule for each weekday
+for(int day = 1; day <= 5; day++){
+
+    String dayKey = String.valueOf(day);
+    dailySchedules.put(dayKey, new DailySchedule(values));
+}
     }
+    
     
     //Return all of the variables you made
 
@@ -73,6 +74,7 @@ public class Shift {
     public DailySchedule getDefaultschedule() {
         return defaultschedule;
     }
+    
     
     /**
      * <p>Retrieves the scheduled start time of the shift.</p>
@@ -194,7 +196,7 @@ public class Shift {
     @Override
     public String toString(){
         
-        return String.format("%s: %s - %s (%d minutes); Lunch: %s - %s (%d minutes)",
+        return String.format("%s: %s - %s (%d minustes); Lunch: %s - %s (%d minutes)",
                 description, getShiftStart(), getShiftStop(), getShiftDuration(),
                 getLunchStart(), getLunchStop(), getLunchDuration());
     }
