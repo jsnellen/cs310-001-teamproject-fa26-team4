@@ -6,6 +6,7 @@ import java.time.LocalDate;
 import java.time.DayOfWeek;
 import java.time.temporal.TemporalAdjusters;
 import java.time.format.DateTimeFormatter;
+import edu.jsu.mcis.cs310.tas_fa26.dao.DAOUtility;
         
 /**
  * <p>Represents the absenteeism record of an employee for a specific pay period.</p>
@@ -104,5 +105,11 @@ public class Absenteeism {
                 employee.getBadge().getId(),
                 payPeriodStart.format(formatter),
                 percentage.doubleValue());
+    }
+    //Convert the Absenteeism into JSON using DAOUtility
+    public String toJson() {
+
+        return DAOUtility.absenteeismToJSON(this);
+
     }
 }
