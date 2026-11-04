@@ -196,7 +196,7 @@ for(int day = 1; day <= 5; day++){
     @Override
     public String toString(){
         
-        return String.format("%s: %s - %s (%d minustes); Lunch: %s - %s (%d minutes)",
+        return String.format("%s: %s - %s (%d minutes); Lunch: %s - %s (%d minutes)",
                 description, getShiftStart(), getShiftStop(), getShiftDuration(),
                 getLunchStart(), getLunchStop(), getLunchDuration());
     }
