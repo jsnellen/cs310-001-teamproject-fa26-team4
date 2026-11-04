@@ -184,7 +184,7 @@ public class Version2_JSONTest3 {
 
             /* Get Pay Period Punch List */
 
-            LocalDate ts = p.getOriginaltimestamp().toLocalDate();
+            LocalDate ts = p.getOriginalTimeStamp().toLocalDate();
             LocalDate begin = ts.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY));
             LocalDate end = begin.with(TemporalAdjusters.next(DayOfWeek.SATURDAY));
 

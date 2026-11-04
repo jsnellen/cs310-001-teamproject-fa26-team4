@@ -1,4 +1,3 @@
-
 package edu.jsu.mcis.cs310.tas_fa26.dao;
 
 import edu.jsu.mcis.cs310.tas_fa26.Punch;
@@ -78,47 +77,29 @@ public final class DAOUtility {
      * @param dailyPunchList the list of Punch objects to serialize
      * @return a JSON string representation of the punch data
      */
-    public static String getPunchListAsJSON(
-            ArrayList<Punch> dailyPunchList) {
+    public static String getPunchListAsJSON(ArrayList<Punch> dailyPunchList) {
 
         JsonArray records = new JsonArray();
 
-        DateTimeFormatter formatter =
-                DateTimeFormatter.ofPattern("EEE MM/dd/yyyy HH:mm:ss");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("EEE MM/dd/yyyy HH:mm:ss");
 
         for (Punch punch : dailyPunchList) {
 
             JsonObject punchData = new JsonObject();
 
-            punchData.put(
-                    "originaltimestamp",
-                    punch.getOriginalTimeStamp()
-                            .format(formatter).toUpperCase(Locale.ROOT));
+            punchData.put("originaltimestamp", punch.getOriginalTimeStamp().format(formatter).toUpperCase(Locale.ROOT));
 
-            punchData.put(
-                    "badgeid",
-                    String.valueOf(punch.getBadge().getId()));
+            punchData.put("badgeid", String.valueOf(punch.getBadge().getId()));
 
-            punchData.put(
-                    "adjustedtimestamp",
-                    punch.getAdjustedTimeStamp()
-                            .format(formatter).toUpperCase(Locale.ROOT));
+            punchData.put("adjustedtimestamp", punch.getAdjustedTimeStamp().format(formatter).toUpperCase(Locale.ROOT));
 
-            punchData.put(
-                    "adjustmenttype",
-                    punch.getAdjustmentType().toString());
+            punchData.put("adjustmenttype", punch.getAdjustmentType().toString());
 
-            punchData.put(
-                    "terminalid",
-                    String.valueOf(punch.getTerminalID()));
+            punchData.put("terminalid", String.valueOf(punch.getTerminalID()));
 
-            punchData.put(
-                    "id",
-                    String.valueOf(punch.getID()));
+            punchData.put("id", String.valueOf(punch.getID()));
 
-            punchData.put(
-                    "punchtype",
-                    punch.getPunchType().toString());
+            punchData.put("punchtype", punch.getPunchType().toString());
 
             records.add(punchData);
         }
@@ -201,51 +182,32 @@ public final class DAOUtility {
      * @param shift     the assigned shift schedule
      * @return a JSON string containing the punch list and calculated payroll totals
      */
-    public static String getPunchListPlusTotalsAsJSON(
-            ArrayList<Punch> punchlist, Shift shift) {
+    public static String getPunchListPlusTotalsAsJSON(ArrayList<Punch> punchlist, Shift shift) {
 
         HashMap<String, Object> json = new HashMap<>();
 
-        ArrayList<HashMap<String, String>> records =
-                new ArrayList<>();
+        ArrayList<HashMap<String, String>> records = new ArrayList<>();
 
-        DateTimeFormatter formatter =
-                DateTimeFormatter.ofPattern("EEE MM/dd/yyyy HH:mm:ss");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("EEE MM/dd/yyyy HH:mm:ss");
 
         // Copy each punch into a map of string values.
         for (Punch punch : punchlist) {
 
             HashMap<String, String> punchData = new HashMap<>();
 
-            punchData.put(
-                    "originaltimestamp",
-                    punch.getOriginalTimeStamp()
-                            .format(formatter).toUpperCase(Locale.ROOT));
+            punchData.put("originaltimestamp", punch.getOriginalTimeStamp().format(formatter).toUpperCase(Locale.ROOT));
 
-            punchData.put(
-                    "badgeid",
-                    String.valueOf(punch.getBadge().getId()));
+            punchData.put("badgeid", String.valueOf(punch.getBadge().getId()));
 
-            punchData.put(
-                    "adjustedtimestamp",
-                    punch.getAdjustedTimeStamp()
-                            .format(formatter).toUpperCase(Locale.ROOT));
+            punchData.put("adjustedtimestamp", punch.getAdjustedTimeStamp().format(formatter).toUpperCase(Locale.ROOT));
 
-            punchData.put(
-                    "adjustmenttype",
-                    punch.getAdjustmentType().toString());
+            punchData.put("adjustmenttype", punch.getAdjustmentType().toString());
 
-            punchData.put(
-                    "terminalid",
-                    String.valueOf(punch.getTerminalID()));
+            punchData.put("terminalid", String.valueOf(punch.getTerminalID()));
 
-            punchData.put(
-                    "id",
-                    String.valueOf(punch.getID()));
+            punchData.put("id", String.valueOf(punch.getID()));
 
-            punchData.put(
-                    "punchtype",
-                    punch.getPunchType().toString());
+            punchData.put("punchtype", punch.getPunchType().toString());
 
             records.add(punchData);
         }
@@ -253,16 +215,9 @@ public final class DAOUtility {
         // Add the punches and totals to the outer JSON object.
         json.put("punchlist", records);
 
-        json.put(
-                "totalminutes",
-                String.valueOf(
-                        calculateTotalMinutes(punchlist, shift)));
+        json.put("totalminutes", String.valueOf(calculateTotalMinutes(punchlist, shift)));
 
-        json.put(
-                "absenteeism",
-                calculateAbsenteeism(punchlist, shift)
-                        .setScale(2, RoundingMode.HALF_UP)
-                        .toPlainString() + "%");
+        json.put("absenteeism", calculateAbsenteeism(punchlist, shift).setScale(2, RoundingMode.HALF_UP).toPlainString() + "%");
 
         return Jsoner.serialize(json);
     }
