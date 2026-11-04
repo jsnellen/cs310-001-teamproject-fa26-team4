@@ -1,6 +1,7 @@
 package edu.jsu.mcis.cs310.tas_fa26;
 
 import java.util.zip.CRC32;
+import edu.jsu.mcis.cs310.tas_fa26.dao.DAOUtility;
 
 /**
  * <p>Represents an employee security or identification badge.</p>
@@ -70,6 +71,12 @@ public class Badge {
         s.append('(').append(description).append(')');
 
         return s.toString();
+
+    }
+        //Convert the Badge into JSON using DAOUtility
+    public String toJson() {
+
+        return DAOUtility.badgeToJSON(this);
 
     }
 

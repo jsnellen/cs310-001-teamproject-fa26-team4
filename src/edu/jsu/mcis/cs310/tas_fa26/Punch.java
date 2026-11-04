@@ -3,6 +3,7 @@ package edu.jsu.mcis.cs310.tas_fa26;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.DayOfWeek;
+import edu.jsu.mcis.cs310.tas_fa26.dao.DAOUtility;
 
 /**
  * <p>Represents a single time clock punch recorded by an employee at a terminal.</p>
@@ -411,6 +412,18 @@ public class Punch {
         
         return printOriginal();
         
+    }
+    //Convert a Punch into JSON using DAOUtility
+    public String toJson() {
+
+        return DAOUtility.punchToJSON(this);
+
+    }
+        //Return the original timestamp for the unit test
+    public LocalDateTime getOriginaltimestamp() {
+
+        return getOriginalTimeStamp();
+
     }
     
 }

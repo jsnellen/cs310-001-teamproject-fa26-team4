@@ -3,6 +3,7 @@ package edu.jsu.mcis.cs310.tas_fa26;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import edu.jsu.mcis.cs310.tas_fa26.dao.DAOUtility;
 
 /**
  * <p>Represents an employee, storing their personal details, active status, and organizational assignments.</p>
@@ -165,6 +166,12 @@ public class Employee {
          return s.toString();
 
         
+    }
+    //Convert the Employee into JSON using DAOUtility
+    public String toJson() {
+
+        return DAOUtility.employeeToJSON(this);
+
     }
 }
 

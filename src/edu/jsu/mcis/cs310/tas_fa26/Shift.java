@@ -1,5 +1,6 @@
 
 package edu.jsu.mcis.cs310.tas_fa26;
+import edu.jsu.mcis.cs310.tas_fa26.dao.DAOUtility;
 
 import java.time.LocalTime;
 import java.util.Map;
@@ -200,5 +201,11 @@ for(int day = 1; day <= 5; day++){
                 description, getShiftStart(), getShiftStop(), getShiftDuration(),
                 getLunchStart(), getLunchStop(), getLunchDuration());
     }
+    //Convert the Shift into JSON using DAOUtility
+    public String toJson() {
+
+        return DAOUtility.shiftToJSON(this);
+
+}
     
 }

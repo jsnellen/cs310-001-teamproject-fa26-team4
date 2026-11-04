@@ -4,6 +4,11 @@ package edu.jsu.mcis.cs310.tas_fa26.dao;
 import edu.jsu.mcis.cs310.tas_fa26.Punch;
 import edu.jsu.mcis.cs310.tas_fa26.Shift;
 import edu.jsu.mcis.cs310.tas_fa26.EventType;
+import edu.jsu.mcis.cs310.tas_fa26.DailySchedule;
+import edu.jsu.mcis.cs310.tas_fa26.Department;
+import edu.jsu.mcis.cs310.tas_fa26.Badge;
+import edu.jsu.mcis.cs310.tas_fa26.Employee;
+import edu.jsu.mcis.cs310.tas_fa26.Absenteeism;
 
 import java.time.*;
 import java.time.format.DateTimeFormatter;
@@ -264,6 +269,214 @@ public final class DAOUtility {
                         .setScale(2, RoundingMode.HALF_UP)
                         .toPlainString() + "%");
 
+        return Jsoner.serialize(json);
+    }
+     //Convert a DailySchedule into a JSON object
+    private static JsonObject dailyScheduleToJSON(
+            DailySchedule daily) {
+
+        //Create a JSON object to store the schedule
+        JsonObject json = new JsonObject();
+
+        //Format the time to match the unit tests
+        DateTimeFormatter formatter =
+                DateTimeFormatter.ofPattern("HH:mm:ss");
+
+        //Add the start and stop times
+        json.put("shiftstart",
+                daily.getShiftStart().format(formatter));
+
+        json.put("shiftstop",
+                daily.getShiftStop().format(formatter));
+
+        //Add the lunch start and stop times
+        json.put("lunchstart",
+                daily.getLunchStart().format(formatter));
+
+        json.put("lunchstop",
+                daily.getLunchStop().format(formatter));
+
+        //Add the daily schedule rules
+        json.put("roundinterval",
+                daily.getRoundInterval());
+
+        json.put("graceperiod",
+                daily.getGracePeriod());
+
+        json.put("dockpenalty",
+                daily.getDockPenalty());
+
+        json.put("lunchthreshold",
+                daily.getLunchThreshold());
+
+        //Return the daily schedule JSON object
+        return json;
+    }
+
+
+    //Convert a Shift into a JSON String
+    public static String shiftToJSON(Shift shift) {
+
+        //Create a JSON object to store the shift
+        JsonObject json = new JsonObject();
+
+        //Add the shift information
+        json.put("id", shift.getId());
+
+        json.put("description", shift.getDescription());
+
+        //Add the default daily schedule
+        json.put("defaultschedule",
+                dailyScheduleToJSON(
+                        shift.getDefaultschedule()));
+
+        //Create an object for the weekly schedules
+        JsonObject schedules = new JsonObject();
+
+        //Go through Monday to Friday
+        for (int day = 1; day <= 5; day++) {
+
+            //Get the weekday
+            DayOfWeek workday = DayOfWeek.of(day);
+
+            //Get the schedule for that weekday
+            DailySchedule daily =
+                    shift.getDailySchedule(workday);
+
+            //Convert the day to a String
+            String dayKey = String.valueOf(day);
+
+            //Add the daily schedule into the JSON
+            schedules.put(dayKey,
+                    dailyScheduleToJSON(daily));
+        }
+
+        //Add all five daily schedules
+        json.put("schedule", schedules);
+
+        //Return the JSON String
+        return Jsoner.serialize(json);
+    }
+        //Convert a Department into JSON
+    public static String departmentToJSON(Department department) {
+
+        //Create the JSON object
+        JsonObject json = new JsonObject();
+
+        //Add the department information
+        json.put("id", department.getId());
+
+        json.put("description", department.getDescription());
+
+        json.put("terminalid", department.getTerminlid());
+
+        //Return the JSON String
+        return Jsoner.serialize(json);
+    }
+    //Convert a Badge into JSON
+    public static String badgeToJSON(Badge badge) {
+
+        JsonObject json = new JsonObject();
+
+        json.put("id", badge.getId());
+
+        json.put("description", badge.getDescription());
+
+        return Jsoner.serialize(json);
+    }
+        //Convert a Punch into JSON
+    public static String punchToJSON(Punch punch) {
+
+        JsonObject json = new JsonObject();
+
+        DateTimeFormatter formatter =
+                DateTimeFormatter.ofPattern(
+                        "EEE MM/dd/yyyy HH:mm:ss",
+                        Locale.ENGLISH
+                );
+
+        //Add the punch information
+        json.put("id", punch.getID());
+
+        json.put("terminalid", punch.getTerminalID());
+
+        json.put("eventtype",
+                punch.getPunchType().toString());
+
+        //Add the employee's badge as a JSON object
+        JsonObject badgeJSON = Jsoner.deserialize(
+                badgeToJSON(punch.getBadge()),
+                new JsonObject()
+        );
+
+        json.put("badge", badgeJSON);
+
+        //Add the original timestamp
+        json.put("originaltimestamp",
+                punch.getOriginalTimeStamp()
+                        .format(formatter));
+
+        //Add the adjusted timestamp
+        json.put("adjustedtimestamp",
+                punch.getAdjustedTimeStamp()
+                        .format(formatter));
+
+        //Add the adjustment type
+        json.put("adjustmenttype",
+                punch.getAdjustmentType().toString());
+
+        return Jsoner.serialize(json);
+    }
+    //Convert an Employee into JSON
+    public static String employeeToJSON(Employee employee) {
+
+        //Create a JSON object
+        JsonObject json = new JsonObject();
+
+        //Employee information goes here
+
+        //Return the JSON String
+        return Jsoner.serialize(json);
+    }
+    //Convert an Absenteeism object into JSON
+    public static String absenteeismToJSON(
+            Absenteeism absenteeism) {
+
+        //Create a JSON object
+        JsonObject json = new JsonObject();
+
+        //Format the pay period date
+        DateTimeFormatter formatter =
+                DateTimeFormatter.ofPattern("MM/dd/yyyy");
+
+        //Add the starting date of the pay period
+        json.put("payperiod",
+                absenteeism.getPayPeriodStart()
+                        .format(formatter));
+
+        //Add the absenteeism percentage as a number
+        json.put("percentage",
+                absenteeism.getPercentage().setScale(
+                        4, RoundingMode.HALF_UP));
+
+        //Get the employee information
+        try {
+
+            JsonObject employeeJSON = Jsoner.deserialize(
+                    absenteeism.getEmployee().toJson(),
+                    new JsonObject()
+            );
+
+            //Add the employee information to the JSON
+            json.put("employee", employeeJSON);
+
+        } catch (Exception e) {
+
+            throw new IllegalStateException(
+                    "Could not convert employee into JSON", e);
+        }
+
+        //Return the JSON String
         return Jsoner.serialize(json);
     }
 }

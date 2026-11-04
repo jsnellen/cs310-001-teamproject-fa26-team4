@@ -1,5 +1,6 @@
 
 package edu.jsu.mcis.cs310.tas_fa26;
+import edu.jsu.mcis.cs310.tas_fa26.dao.DAOUtility;
 
 //Create the class for Department
 
@@ -85,5 +86,10 @@ public class Department {
         return s.toString();
         
     }
-    
+        //Convert the Department into JSON using DAOUtility
+    public String toJson() {
+
+        return DAOUtility.departmentToJSON(this);
+
+    }
 }
