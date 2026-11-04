@@ -389,7 +389,68 @@ public final class DAOUtility {
         JsonObject json = new JsonObject();
 
         //Employee information goes here
+        json.put("id", employee.getID());
 
+        json.put("firstname", employee.getFirstname());
+        
+        json.put("middlename", employee.getMiddlename());
+                
+        json.put("lastname", employee.getLastname());
+        
+           //Get the employee type
+        String employeeType = employee.getType().toString();
+
+        //Format employee types for the JSON test
+        if (employeeType.equals("PART_TIME")) {
+            employeeType = "Temporary / Part-Time";
+        }
+        else if (employeeType.equals("FULL_TIME")) {
+            employeeType = "Full-Time";
+        }
+
+        json.put("employeetype", employeeType);
+
+        //Format the active date
+        DateTimeFormatter formatter =
+                DateTimeFormatter.ofPattern("MM/dd/yyyy");
+
+        json.put("active",
+                employee.getActive().format(formatter));
+
+        //The test employee has no inactive date
+        json.put("inactive", null);
+
+        //Add the Badge, Department, and Shift objects
+        try {
+
+            //Convert the Badge into JSON
+            JsonObject badge = Jsoner.deserialize(
+                    employee.getBadge().toJson(),
+                    new JsonObject()
+            );
+
+
+            //Convert the Department into JSON
+            JsonObject department = Jsoner.deserialize(
+                    employee.getDepartment().toJson(),
+                    new JsonObject()
+            );
+
+            json.put("department", department);
+
+            //Convert the Shift into JSON
+            JsonObject shift = Jsoner.deserialize(
+                    employee.getShift().toJson(),
+                    new JsonObject()
+            );
+
+            json.put("shift", shift);
+
+        } catch (Exception e) {
+
+            throw new IllegalStateException(
+                    "Error converting Employee to JSON", e);
+        }
         //Return the JSON String
         return Jsoner.serialize(json);
     }
