@@ -429,6 +429,7 @@ public final class DAOUtility {
                     new JsonObject()
             );
 
+            json.put("badge", badge);
 
             //Convert the Department into JSON
             JsonObject department = Jsoner.deserialize(
