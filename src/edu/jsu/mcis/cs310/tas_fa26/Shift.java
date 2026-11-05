@@ -2,8 +2,8 @@ package edu.jsu.mcis.cs310.tas_fa26;
 import edu.jsu.mcis.cs310.tas_fa26.dao.DAOUtility;
 
 import java.time.LocalTime;
-import java.util.Map;
 import java.time.DayOfWeek;
+import java.util.Map;
 import java.util.HashMap;
 
 /**
@@ -18,7 +18,7 @@ public class Shift {
     private Integer id;
     private String description;
     private DailySchedule defaultschedule;
-    private final HashMap<String, DailySchedule> dailySchedules = new HashMap<>();
+    private HashMap<String, DailySchedule> dailySchedules = new HashMap<>();
     
     //Create a Shift using values that are gonna be stored in Maps
 
@@ -36,6 +36,7 @@ public class Shift {
         this.description = values.get("description");
         
         this.defaultschedule = new DailySchedule(values);
+        
         
        // Create a schedule for each weekday
 for(int day = 1; day <= 5; day++){

@@ -1,4 +1,5 @@
 package edu.jsu.mcis.cs310.tas_fa26;
+import edu.jsu.mcis.cs310.tas_fa26.DailySchedule;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -182,9 +183,11 @@ public class Punch {
         //Weekend punches only use the universal interval-rounding rule
         DayOfWeek day = original.getDayOfWeek();
         
+        DailySchedule daily = s.getDailySchedule(day);
+        
         if(day == DayOfWeek.SATURDAY || day == DayOfWeek.SUNDAY){
             
-            adjustedTimeStamp = roundToInterval(original, s.getRoundInterval());
+            adjustedTimeStamp = roundToInterval(original, daily.getRoundInterval());
             
             if(isExactInterval(original, s.getRoundInterval())){
                 
@@ -199,17 +202,17 @@ public class Punch {
             return;
         }
         
-        LocalDateTime shiftStart = original.with(s.getShiftStart()).withSecond(0).withNano(0);
+        LocalDateTime shiftStart = original.with(daily.getShiftStart()).withSecond(0).withNano(0);
+
+        LocalDateTime shiftStop = original.with(daily.getShiftStop()).withSecond(0).withNano(0);
+
+        LocalDateTime lunchStart = original.with(daily.getLunchStart()).withSecond(0).withNano(0);
+
+        LocalDateTime lunchStop = original.with(daily.getLunchStop()).withSecond(0).withNano(0);
         
-        LocalDateTime shiftStop = original.with(s.getShiftStop()).withSecond(0).withNano(0);
-        
-        LocalDateTime lunchStart = original.with(s.getLunchStart()).withSecond(0).withNano(0);
-        
-        LocalDateTime lunchStop = original.with(s.getLunchStop()).withSecond(0).withNano(0);
-        
-        int interval = s.getRoundInterval();
-        int grace = s.getGracePeriod();
-        int dock = s.getDockPenalty();
+        int interval = daily.getRoundInterval();
+        int grace = daily.getGracePeriod();
+        int dock = daily.getDockPenalty();
         
         //CLOCK In rules
         if(punchType == EventType.CLOCK_IN){
