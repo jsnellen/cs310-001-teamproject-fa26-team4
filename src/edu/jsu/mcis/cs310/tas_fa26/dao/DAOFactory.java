@@ -107,4 +107,8 @@ public final class DAOFactory {
         return new ShiftAssignmentDAO(this);
     }
 
+    public ReportDAO getReportDAO() {
+        return new ReportDAO(this);
+    }
+
 }
