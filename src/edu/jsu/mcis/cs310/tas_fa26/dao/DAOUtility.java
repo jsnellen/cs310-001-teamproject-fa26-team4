@@ -38,10 +38,13 @@ public final class DAOUtility {
     public static int calculateTotalMinutes(
             ArrayList<Punch> dailypunchlist, Shift shift) {
 
-        int totalMinutes = 0;
-        boolean lunchPunched = false;
-        boolean lunchDeducted = false;
+        //Store the total minutes for each work date
+       HashMap<LocalDate, Integer> minutesByDate = new HashMap<>();
 
+       //Store dates when the employee worked through lunch
+       HashSet<LocalDate> daysWorkedThroughLunch = new HashSet<>();
+
+       //Looking trugh the punches
         for (int i = 0; i < dailypunchlist.size() - 1; i++) {
 
             Punch clockIn = dailypunchlist.get(i);
@@ -58,30 +61,64 @@ public final class DAOUtility {
                 DailySchedule daily =
                         shift.getDailySchedule(workDate.getDayOfWeek());
 
-                totalMinutes += (int) Duration.between(
+                int minutes = (int) Duration.between(
                         clockIn.getAdjustedTimeStamp(),
                         clockOut.getAdjustedTimeStamp()
                 ).toMinutes();
+                
+                  int currentMinutes =
+                    minutesByDate.getOrDefault(workDate, 0);
 
-                LocalTime outTime =
-                        clockOut.getAdjustedTimeStamp().toLocalTime();
+                minutesByDate.put(workDate, currentMinutes + minutes);
 
-                if (!outTime.isBefore(shift.getLunchStart())
-                        && !outTime.isAfter(shift.getLunchStop())) {
-                    lunchPunched = true;
+                //Get the scheduled lunch times for this date
+                LocalDateTime lunchStart =
+                        LocalDateTime.of(workDate, daily.getLunchStart());
+
+                LocalDateTime lunchStop =
+                        LocalDateTime.of(workDate, daily.getLunchStop());
+
+                boolean workedThroughLunch = 
+                        !clockIn.getAdjustedTimeStamp().isAfter(lunchStart)
+                        && !clockOut.getAdjustedTimeStamp().isBefore(lunchStop);
+                if (workedThroughLunch){
+                    
+                    daysWorkedThroughLunch.add(workDate);
                 }
-
-                if (!lunchPunched
-                        && !lunchDeducted
-                        && totalMinutes > shift.getLunchThreshold()) {
-                    totalMinutes -= shift.getLunchDuration();
-                    lunchDeducted = true;
-                }
+                
             }
+            
         }
 
-        return totalMinutes;
+                //Now calculate the total for all work dates
+    int totalMinutes = 0;
+
+    for (LocalDate workDate : minutesByDate.keySet()) {
+
+        //Get the schedule for the date
+        DailySchedule daily =
+                shift.getDailySchedule(workDate.getDayOfWeek());
+
+        //Get the total minutes worked that day
+        int totalMinutesForDay = minutesByDate.get(workDate);
+
+        //Check whether an automatic lunch deduction is needed
+        if (daysWorkedThroughLunch.contains(workDate)
+                && totalMinutesForDay > daily.getLunchThreshold()) {
+
+            //Subtract this day's scheduled lunch duration
+            totalMinutesForDay -= daily.getLunchDuration();
+
+        }
+
+        //Add the day's minutes to the overall total
+        totalMinutes += totalMinutesForDay;
     }
+        
+
+    return totalMinutes;
+        }
+    
 
     // Convert an adjusted daily punch list into JSON.
 
@@ -91,6 +128,7 @@ public final class DAOUtility {
      * @param dailyPunchList the list of Punch objects to serialize
      * @return a JSON string representation of the punch data
      */
+    
     public static String getPunchListAsJSON(ArrayList<Punch> dailyPunchList) {
 
         JsonArray records = new JsonArray();
@@ -246,7 +284,7 @@ public final class DAOUtility {
         // Add the punches and totals to the outer JSON object.
         json.put("punchlist", records);
 
-        json.put("totalminutes", String.valueOf(calculateTotalMinutes(punchlist, shift)));
+        json.put("totalminutes", calculateTotalMinutes(punchlist, shift));
 
         json.put("absenteeism", calculateAbsenteeism(punchlist, shift).setScale(2, RoundingMode.HALF_UP).toPlainString() + "%");
 
