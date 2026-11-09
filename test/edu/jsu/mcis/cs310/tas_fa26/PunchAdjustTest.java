@@ -4,8 +4,10 @@ package edu.jsu.mcis.cs310.tas_fa26;
 import edu.jsu.mcis.cs310.tas_fa26.dao.DAOFactory;
 import edu.jsu.mcis.cs310.tas_fa26.dao.PunchDAO;
 import edu.jsu.mcis.cs310.tas_fa26.dao.ShiftDAO;
+import edu.jsu.mcis.cs310.tas_fa26.dao.EmployeeDAO;
 import org.junit.*;
 import static org.junit.Assert.*;
+import java.time.LocalDateTime;
 
 public class PunchAdjustTest {
 
@@ -191,6 +193,46 @@ public class PunchAdjustTest {
         assertEquals("#ADD650A8 CLOCK OUT: TUE 09/11/2018 15:37:12", p7.printOriginal());
         assertEquals("#ADD650A8 CLOCK OUT: TUE 09/11/2018 15:30:00 (Shift Stop)", p7.printAdjusted());
 
+    }
+    
+        @Test
+    public void testEmployeeLunchDuration() {
+
+        /* Get the required DAOs */
+
+        PunchDAO punchDAO = daoFactory.getPunchDAO();
+        EmployeeDAO employeeDAO = daoFactory.getEmployeeDAO();
+
+        /* Retrieve the punch and employee */
+
+        Punch p1 = punchDAO.find(3688);
+
+        Employee employee = employeeDAO.find(p1.getBadge());
+
+        assertNotNull(employee);
+
+        /* Adjust the punch using the employee's employment type */
+
+        p1.adjust(employee.getShift(), employee);
+
+        /* Determine the expected lunch duration */
+
+        LocalDateTime expectedLunchStop;
+
+        if (employee.getType() == EmployeeType.FULL_TIME) {
+
+            // Full-time employees receive 60 minutes.
+            expectedLunchStop = LocalDateTime.of(2018, 9, 7, 13, 0);
+
+        } else {
+
+            // Part-time/temporary employees receive 30 minutes.
+            expectedLunchStop = LocalDateTime.of(2018, 9, 7, 12, 30);
+        }
+
+        /* Verify the adjusted lunch stop */
+
+        assertEquals(expectedLunchStop, p1.getAdjustedTimeStamp());
     }
 
 }

@@ -166,7 +166,26 @@ public class Punch {
      *
      * @param s the scheduled shift configuration to apply
      */
+    //Uses the lunch times already configured
     public void adjust(Shift s){
+	
+	adjust(s, (EmployeeType) null);
+	
+    }
+    
+    //Adjust punches using the employee's employement type
+    public void adjust(Shift s, Employee employee){
+	
+	if(employee == null){
+	    
+	    throw new IllegalArgumentException("Employee can't be null.");
+	}
+	
+	adjust(s, employee.getType());
+    }
+    
+    //The employee type determines the lunch duration when provided
+    private void adjust(Shift s, EmployeeType employeeType){
         
         LocalDateTime original = originalTimeStamp;
         LocalDateTime adjusted = original;
@@ -207,8 +226,26 @@ public class Punch {
         LocalDateTime shiftStop = original.with(daily.getShiftStop()).withSecond(0).withNano(0);
 
         LocalDateTime lunchStart = original.with(daily.getLunchStart()).withSecond(0).withNano(0);
+	
+	//Determine the lunch duration based on employee's type
+	int lunchDuration;
+	
+	if(employeeType == EmployeeType.FULL_TIME){
+	    
+	    //Full-time employees receive one hour for lunch
+	    lunchDuration = 60;
+	    
+	} else if (employeeType == EmployeeType.PART_TIME){
+	    
+	    //Part-time and temp employees receive 30 minutes
+	    lunchDuration = 30;
+	} else{
+	    
+	    //Preserve the original shift lunch duration
+	    lunchDuration = daily.getLunchDuration();
+	}
 
-        LocalDateTime lunchStop = original.with(daily.getLunchStop()).withSecond(0).withNano(0);
+        LocalDateTime lunchStop = lunchStart.plusMinutes(lunchDuration);
         
         int interval = daily.getRoundInterval();
         int grace = daily.getGracePeriod();
