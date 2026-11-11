@@ -73,11 +73,15 @@ public class EmployeeDAO {
                     EmployeeType type;
                     
                     if (employeeTypeID == 0) {
-                 type = EmployeeType.PART_TIME;
-                }
-                    else {
-                type = EmployeeType.FULL_TIME;
-           }                        
+			type = EmployeeType.PART_TIME;
+		    }
+		    else if (employeeTypeID == 1) {
+			type = EmployeeType.FULL_TIME;
+		    }
+		    else {
+			throw new IllegalArgumentException("Unknown employee type ID: " + employeeTypeID);
+		    }
+		    
                         String badgeId = rs.getString("badgeid");
                         int departmentId = rs.getInt("departmentid");
                         int shiftId = rs.getInt("shiftid");
