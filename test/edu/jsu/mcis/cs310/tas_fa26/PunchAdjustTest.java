@@ -196,7 +196,7 @@ public class PunchAdjustTest {
     }
     
         @Test
-    public void testEmployeeLunchDuration() {
+	public void testEmployeeLunchDuration() {
 
         /* Get the required DAOs */
 

@@ -560,5 +560,29 @@ public final class DAOUtility {
         //Return the JSON String
         return Jsoner.serialize(json);
     }
+    
+    //Maxium number of regular work minutes in one workweek
+    private static final int maxRegularMinutes = 2400;
+    
+    //Calculate the number of regular minutes an employee worked
+    public static int calculateRegularMinutes(int totalMinutes){
+	
+	return Math.min(totalMinutes, maxRegularMinutes);
+	
+    }
+    
+    //Calculate the number of overtime minutes the employee worked
+    public static int calculateOvertimeMinutes(int totalMinutes){
+	
+	return Math.max(0, totalMinutes - maxRegularMinutes);
+	
+    }
+    
+    //Convert minutes into hours
+    public static double convertMinutesToHours(int minutes){
+	
+	return minutes / 60.0;
+	
+    }
 }
 
