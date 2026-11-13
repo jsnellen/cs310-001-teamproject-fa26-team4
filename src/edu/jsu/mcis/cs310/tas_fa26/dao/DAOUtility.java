@@ -35,8 +35,7 @@ public final class DAOUtility {
      * @param shift          the shift schedule defining lunch rules and thresholds
      * @return the total number of valid minutes worked
      */
-    public static int calculateTotalMinutes(
-            ArrayList<Punch> dailypunchlist, Shift shift) {
+    public static int calculateTotalMinutes(ArrayList<Punch> dailypunchlist, Shift shift) {
 
         //Store the total minutes for each work date
        HashMap<LocalDate, Integer> minutesByDate = new HashMap<>();
@@ -91,33 +90,32 @@ public final class DAOUtility {
         }
 
                 //Now calculate the total for all work dates
-    int totalMinutes = 0;
+	int totalMinutes = 0;
 
-    for (LocalDate workDate : minutesByDate.keySet()) {
+	for (LocalDate workDate : minutesByDate.keySet()) {
 
-        //Get the schedule for the date
-        DailySchedule daily =
+	    //Get the schedule for the date
+	    DailySchedule daily =
                 shift.getDailySchedule(workDate.getDayOfWeek());
 
-        //Get the total minutes worked that day
-        int totalMinutesForDay = minutesByDate.get(workDate);
+	    //Get the total minutes worked that day
+	    int totalMinutesForDay = minutesByDate.get(workDate);
 
-        //Check whether an automatic lunch deduction is needed
-        if (daysWorkedThroughLunch.contains(workDate)
+	    //Check whether an automatic lunch deduction is needed
+	    if (daysWorkedThroughLunch.contains(workDate)
                 && totalMinutesForDay > daily.getLunchThreshold()) {
 
-            //Subtract this day's scheduled lunch duration
-            totalMinutesForDay -= daily.getLunchDuration();
+		//Subtract this day's scheduled lunch duration
+		totalMinutesForDay -= daily.getLunchDuration();
 
-        }
+	    }
 
-        //Add the day's minutes to the overall total
-        totalMinutes += totalMinutesForDay;
+	    //Add the day's minutes to the overall total
+	    totalMinutes += totalMinutesForDay;
+	}
+
+	return totalMinutes;
     }
-        
-
-    return totalMinutes;
-        }
     
 
     // Convert an adjusted daily punch list into JSON.
@@ -583,6 +581,66 @@ public final class DAOUtility {
 	
 	return minutes / 60.0;
 	
+    }
+    
+    //Return the hourly pay rate for an employee's department
+    public static double getHourlyRate(int departmentID){
+	
+	switch(departmentID){
+	    
+	    case 101: return 24.00;
+	    
+	    case 102: return 25.00;
+	    
+	    case 103: return 17.00;
+	    
+	    case 104: return 18.00;
+	    
+	    case 105: return 17.00;
+	    
+	    case 106: return 19.00;
+	    
+	    case 107: return 19.00;
+	    
+	    default: throw new IllegalArgumentException("Unknown or unsupported department ID: " + departmentID);
+	}
+    }
+    
+    //Calculates regular pay
+    public static double calculateRegularPay(int regularMinutes, int departmentID){
+	
+	double hourlyRate = getHourlyRate(departmentID);
+	
+	double regularHours = regularMinutes / 60.0;
+	
+	return Math.round(regularHours * hourlyRate * 100.0) / 100.0;
+    }
+    
+    //Calculate overtime pay
+    public static double calculateOvertimePay(int overtimeMinutes, int departemtnID){
+	
+	double hourlyRate = getHourlyRate(departemtnID);
+	
+	double overtimeRate = hourlyRate * 1.5;
+	
+	double overtimeHours = overtimeMinutes / 60.0;
+	
+	return Math.round(overtimeHours * overtimeRate * 100.0) / 100.0;
+	
+    }
+    
+    //Calculate total weekly pay
+    public static double calculateTotalPay(int totalMinutes, int departmentID){
+	
+	int regularMinutes = calculateRegularMinutes(totalMinutes);
+	
+	int overtimeMinutes = calculateOvertimeMinutes(totalMinutes);
+	
+	double regularPay = calculateRegularPay(regularMinutes, departmentID);
+	
+	double overtimePay = calculateOvertimePay(overtimeMinutes, departmentID);
+	
+	return Math.round((regularPay + overtimePay) * 100.0) / 100.0;
     }
 }
 
