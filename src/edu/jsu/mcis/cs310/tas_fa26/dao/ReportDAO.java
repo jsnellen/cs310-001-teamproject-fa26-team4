@@ -304,7 +304,8 @@ public class ReportDAO {
                     }
 
                     //Get the employee's assigned shift
-                    Shift shift = employee.getShift();
+                   Shift shift = daoFactory.getShiftDAO().find(
+                    employee.getBadge(), date);
 
                     //Get punches for the selected pay period
                     ArrayList<Punch> punchlist =
@@ -359,9 +360,15 @@ public class ReportDAO {
                     //Create the employee's JSON object
                     JsonObject employeeJSON = new JsonObject();
 
+                    employeeJSON.put("employeetype",
+                            rs.getString("type"));
+                    
+                    employeeJSON.put("overtime", 
+                            overtimeHours.toPlainString());
+                    
                     //Add employee information
-                    employeeJSON.put("firstname",
-                            rs.getString("firstname"));
+                    employeeJSON.put("name",
+                            employee.getBadge().getDescription());
 
                     employeeJSON.put("middlename",
                             rs.getString("middlename"));
@@ -372,15 +379,14 @@ public class ReportDAO {
                     employeeJSON.put("department",
                             rs.getString("department"));
 
-                    employeeJSON.put("type", typeDescription);
-
                     employeeJSON.put("shift",
                             rs.getString("shift"));
 
                     //Add regular and overtime hours
-                    employeeJSON.put("regularhours", regularHours);
+                    employeeJSON.put("regular", 
+                            regularHours.toPlainString());
 
-                    employeeJSON.put("overtimehours", overtimeHours);
+                    
 
                     //Add the employee to the JSON array
                     employees.add(employeeJSON);
@@ -394,6 +400,21 @@ public class ReportDAO {
             throw new DAOException(e.getMessage());
 
         }
+            //Check the pay period
+       System.err.println("PAY PERIOD: " + begin + " to " + end);
+
+       //Check how many employees were found
+       System.err.println("EMPLOYEES FOUND: " + employees.size());
+
+       //Print the first three employees
+       for (int i = 0; i < Math.min(3, employees.size()); i++) {
+
+           System.err.println("ACTUAL EMPLOYEE " + i + ":");
+
+           System.err.println(
+                   Jsoner.prettyPrint(
+                           Jsoner.serialize(employees.get(i))));
+    }
 
         //Return the completed Hours Summary Report
         return Jsoner.serialize(employees);
