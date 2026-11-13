@@ -362,15 +362,21 @@ public class ReportDAO {
                     employeeJSON.put("employeetype",
                             rs.getString("type"));
                     
-                    employeeJSON.put("overtime", 
-                            overtimeHours.toPlainString());
+                    employeeJSON.put("shift",
+                            rs.getString("shift"));
                     
-                    //Add employee information
                     employeeJSON.put("name",
                             employee.getBadge().getDescription());
+                    
+                    
+                    
+                    //Add employee information
 
                     employeeJSON.put("middlename",
                             rs.getString("middlename"));
+                    
+                    employeeJSON.put("overtime", 
+                            overtimeHours.toPlainString());
 
                     employeeJSON.put("lastname",
                             rs.getString("lastname"));
@@ -378,8 +384,7 @@ public class ReportDAO {
                     employeeJSON.put("department",
                             rs.getString("department"));
 
-                    employeeJSON.put("shift",
-                            rs.getString("shift"));
+                    
 
                     //Add regular and overtime hours
                     employeeJSON.put("regular", 
