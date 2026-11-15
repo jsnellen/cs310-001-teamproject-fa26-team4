@@ -11,11 +11,9 @@ public class DAOUtilityTest {
 
         int totalMinutes = 2100; // 35 hours
 
-        assertEquals(2100,
-                DAOUtility.calculateRegularMinutes(totalMinutes));
+        assertEquals(2100, DAOUtility.calculateRegularMinutes(totalMinutes));
 
-        assertEquals(0,
-                DAOUtility.calculateOvertimeMinutes(totalMinutes));
+        assertEquals(0, DAOUtility.calculateOvertimeMinutes(totalMinutes));
 
     }
 
@@ -31,11 +29,9 @@ public class DAOUtilityTest {
 
         int totalMinutes = 2400; // 40 hours
 
-        assertEquals(2400,
-                DAOUtility.calculateRegularMinutes(totalMinutes));
+        assertEquals(2400, DAOUtility.calculateRegularMinutes(totalMinutes));
 
-        assertEquals(0,
-                DAOUtility.calculateOvertimeMinutes(totalMinutes));
+        assertEquals(0, DAOUtility.calculateOvertimeMinutes(totalMinutes));
 
     }
 
@@ -51,11 +47,9 @@ public class DAOUtilityTest {
 
         int totalMinutes = 2700; // 45 hours
 
-        assertEquals(2400,
-                DAOUtility.calculateRegularMinutes(totalMinutes));
+        assertEquals(2400, DAOUtility.calculateRegularMinutes(totalMinutes));
 
-        assertEquals(300,
-                DAOUtility.calculateOvertimeMinutes(totalMinutes));
+        assertEquals(300, DAOUtility.calculateOvertimeMinutes(totalMinutes));
 
     }
 
@@ -70,11 +64,9 @@ public class DAOUtilityTest {
 
         int totalMinutes = 0;
 
-        assertEquals(0,
-                DAOUtility.calculateRegularMinutes(totalMinutes));
+        assertEquals(0, DAOUtility.calculateRegularMinutes(totalMinutes));
 
-        assertEquals(0,
-                DAOUtility.calculateOvertimeMinutes(totalMinutes));
+        assertEquals(0, DAOUtility.calculateOvertimeMinutes(totalMinutes));
 
     }
 
@@ -89,8 +81,7 @@ public class DAOUtilityTest {
 
         int totalMinutes = 90;
 
-        assertEquals(1.5,
-                DAOUtility.convertMinutesToHours(totalMinutes), 0.001);
+        assertEquals(1.5, DAOUtility.convertMinutesToHours(totalMinutes), 0.001);
 
     }
 

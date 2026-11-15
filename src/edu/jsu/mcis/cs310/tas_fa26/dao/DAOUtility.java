@@ -8,7 +8,8 @@ import edu.jsu.mcis.cs310.tas_fa26.Department;
 import edu.jsu.mcis.cs310.tas_fa26.Badge;
 import edu.jsu.mcis.cs310.tas_fa26.Employee;
 import edu.jsu.mcis.cs310.tas_fa26.Absenteeism;
-
+import edu.jsu.mcis.cs310.tas_fa26.EmployeeType;
+import edu.jsu.mcis.cs310.tas_fa26.PayrollResult;
 import java.time.*;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
@@ -35,19 +36,34 @@ public final class DAOUtility {
      * @param shift          the shift schedule defining lunch rules and thresholds
      * @return the total number of valid minutes worked
      */
+    //Original calculation method
     public static int calculateTotalMinutes(ArrayList<Punch> dailypunchlist, Shift shift) {
 
+	return calculateTotalMinutes(dailypunchlist, shift, null);
+	
+    }
+    
+    //Employee-specific calculation method
+    public static int calculateTotalMinutes(ArrayList<Punch> punchlist, Shift shift, Employee employee) {
+
+	 if (punchlist == null || shift == null) {
+	     
+	    throw new IllegalArgumentException("Punch list and shift cannot be null.");
+	    
+	}
+	
         //Store the total minutes for each work date
        HashMap<LocalDate, Integer> minutesByDate = new HashMap<>();
 
        //Store dates when the employee worked through lunch
-       HashSet<LocalDate> daysWorkedThroughLunch = new HashSet<>();
+       HashSet<LocalDate> lunchDays = new HashSet<>();
 
+	
        //Looking trugh the punches
-        for (int i = 0; i < dailypunchlist.size() - 1; i++) {
+        for (int i = 0; i < punchlist.size() - 1; i++) {
 
-            Punch clockIn = dailypunchlist.get(i);
-            Punch clockOut = dailypunchlist.get(i + 1);
+            Punch clockIn = punchlist.get(i);
+            Punch clockOut = punchlist.get(i + 1);
 
             if (clockIn.getPunchType() == EventType.CLOCK_IN
                     && clockOut.getPunchType() == EventType.CLOCK_OUT
@@ -65,11 +81,37 @@ public final class DAOUtility {
                         clockOut.getAdjustedTimeStamp()
                 ).toMinutes();
                 
-                  int currentMinutes =
-                    minutesByDate.getOrDefault(workDate, 0);
+		if (minutes < 0) {
+		     
+		    throw new IllegalArgumentException("Clock-out cannot occur before clock-in.");
+		    
+		}
+		
+                int currentMinutes = minutesByDate.getOrDefault(workDate, 0);
 
                 minutesByDate.put(workDate, currentMinutes + minutes);
 
+		//Determine the lunch duration for the employee
+		int lunchDuration = daily.getLunchDuration();
+		
+		if(employee != null){
+		    
+		    if (employee.getType() == EmployeeType.FULL_TIME) {
+	    
+			lunchDuration = 60;
+	    
+		    }else if (employee.getType() == EmployeeType.PART_TIME) {
+	    
+			lunchDuration = 30;
+	    
+		    }else {
+	    
+			throw new IllegalArgumentException("Unknown employee type.");
+	    
+		    }
+		    
+		}
+		
                 //Get the scheduled lunch times for this date
                 LocalDateTime lunchStart =
                         LocalDateTime.of(workDate, daily.getLunchStart());
@@ -80,16 +122,18 @@ public final class DAOUtility {
                 boolean workedThroughLunch = 
                         !clockIn.getAdjustedTimeStamp().isAfter(lunchStart)
                         && !clockOut.getAdjustedTimeStamp().isBefore(lunchStop);
+		
                 if (workedThroughLunch){
                     
-                    daysWorkedThroughLunch.add(workDate);
+                    lunchDays.add(workDate);
+		    
                 }
                 
             }
             
         }
 
-                //Now calculate the total for all work dates
+        //Now calculate the total for all work dates
 	int totalMinutes = 0;
 
 	for (LocalDate workDate : minutesByDate.keySet()) {
@@ -100,9 +144,25 @@ public final class DAOUtility {
 
 	    //Get the total minutes worked that day
 	    int totalMinutesForDay = minutesByDate.get(workDate);
+	    
+	    int lunchDuration = daily.getLunchDuration();
+	    
+	    if (employee != null) {
+
+		if (employee.getType() == EmployeeType.FULL_TIME) {
+		    
+		    lunchDuration = 60;
+		    
+		}else if (employee.getType() == EmployeeType.PART_TIME) {
+                
+		    lunchDuration = 30;
+		    
+		}
+		
+	    }
 
 	    //Check whether an automatic lunch deduction is needed
-	    if (daysWorkedThroughLunch.contains(workDate)
+	    if (lunchDays.contains(workDate)
                 && totalMinutesForDay > daily.getLunchThreshold()) {
 
 		//Subtract this day's scheduled lunch duration
@@ -641,6 +701,61 @@ public final class DAOUtility {
 	double overtimePay = calculateOvertimePay(overtimeMinutes, departmentID);
 	
 	return Math.round((regularPay + overtimePay) * 100.0) / 100.0;
+    }
+    
+    //Calculate an employee's weekly payroll directly
+    public static PayrollResult calculateEmployeeWeeklyPay(int employeeID, LocalDate begin, LocalDate end, EmployeeDAO employeeDAO, PunchDAO punchDAO){
+	
+	if(begin == null || end == null || employeeDAO == null || punchDAO == null || end.isBefore(begin)){
+	    
+	    throw new IllegalArgumentException("Invalid dates or database access objects.");
+	    
+	}
+	
+	//Retrieve the employee from the database
+	Employee employee = employeeDAO.find(employeeID);
+	
+	if(employee == null){
+	    
+	    throw new IllegalArgumentException("Employee not found: " + employeeID);
+	    
+	}
+	
+	//Retrieve the employee's punches for the requested dates
+	ArrayList<Punch> punches = punchDAO.list(employee.getBadge(), begin, end);
+	
+	//Adjust every oucnh using the employee's shift and lunch rules
+	for(Punch punch : punches){
+	    
+	    punch.adjust(employee.getShift(), employee);
+	    
+	}
+	
+	//Calculate total worked minutes using the lounch duration
+	int totalMinutes = calculateTotalMinutes(punches, employee.getShift(), employee);
+	
+	//Separate regular and overtime
+	int regularMinutes = calculateRegularMinutes(totalMinutes);
+	int overtimeMinutes = calculateOvertimeMinutes(totalMinutes);
+	
+	//Retrieve the employee's departemnt pay rate
+	int departmentID = employee.getDepartment().getId();
+	
+	BigDecimal hourlyRate = BigDecimal.valueOf(getHourlyRate(departmentID));
+	
+	//Calculate regular pay
+	BigDecimal regularPay = hourlyRate.multiply(BigDecimal.valueOf(regularMinutes)).divide(BigDecimal.valueOf(60), 2, RoundingMode.HALF_UP);
+	
+	//Calculate overtime
+	BigDecimal overtimeRate = hourlyRate.multiply(BigDecimal.valueOf(1.5));
+	
+	BigDecimal overtimePay = overtimeRate.multiply(BigDecimal.valueOf(overtimeMinutes)).divide(BigDecimal.valueOf(60), 2, RoundingMode.HALF_UP);
+	
+	//Calculate total gross pay
+	BigDecimal totalPay = regularPay.add(overtimePay).setScale(2, RoundingMode.HALF_UP);
+	
+	//Return all payroll into
+	return new PayrollResult(employee, totalMinutes, regularMinutes, overtimeMinutes, regularPay, overtimePay, totalPay);
     }
 }
 
