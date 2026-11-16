@@ -1,5 +1,4 @@
 package edu.jsu.mcis.cs310.tas_fa26.dao;
-
 import edu.jsu.mcis.cs310.tas_fa26.Punch;
 import edu.jsu.mcis.cs310.tas_fa26.Shift;
 import edu.jsu.mcis.cs310.tas_fa26.EventType;
@@ -46,136 +45,121 @@ public final class DAOUtility {
     //Employee-specific calculation method
     public static int calculateTotalMinutes(ArrayList<Punch> punchlist, Shift shift, Employee employee) {
 
-	 if (punchlist == null || shift == null) {
-	     
-	    throw new IllegalArgumentException("Punch list and shift cannot be null.");
-	    
-	}
-	
-        //Store the total minutes for each work date
-       HashMap<LocalDate, Integer> minutesByDate = new HashMap<>();
-
-       //Store dates when the employee worked through lunch
-       HashSet<LocalDate> lunchDays = new HashSet<>();
-
-	
-       //Looking trugh the punches
-        for (int i = 0; i < punchlist.size() - 1; i++) {
-
-            Punch clockIn = punchlist.get(i);
-            Punch clockOut = punchlist.get(i + 1);
-
-            if (clockIn.getPunchType() == EventType.CLOCK_IN
-                    && clockOut.getPunchType() == EventType.CLOCK_OUT
-                    && clockIn.getAdjustedTimeStamp() != null
-                    && clockOut.getAdjustedTimeStamp() != null) {
-                
-                LocalDate workDate =
-                        clockIn.getAdjustedTimeStamp().toLocalDate();
-                
-                DailySchedule daily =
-                        shift.getDailySchedule(workDate.getDayOfWeek());
-
-                int minutes = (int) Duration.between(
-                        clockIn.getAdjustedTimeStamp(),
-                        clockOut.getAdjustedTimeStamp()
-                ).toMinutes();
-                
-		if (minutes < 0) {
-		     
-		    throw new IllegalArgumentException("Clock-out cannot occur before clock-in.");
-		    
-		}
-		
-                int currentMinutes = minutesByDate.getOrDefault(workDate, 0);
-
-                minutesByDate.put(workDate, currentMinutes + minutes);
-
-		//Determine the lunch duration for the employee
-		int lunchDuration = daily.getLunchDuration();
-		
-		if(employee != null){
-		    
-		    if (employee.getType() == EmployeeType.FULL_TIME) {
-	    
-			lunchDuration = 60;
-	    
-		    }else if (employee.getType() == EmployeeType.PART_TIME) {
-	    
-			lunchDuration = 30;
-	    
-		    }else {
-	    
-			throw new IllegalArgumentException("Unknown employee type.");
-	    
-		    }
-		    
-		}
-		
-                //Get the scheduled lunch times for this date
-                LocalDateTime lunchStart =
-                        LocalDateTime.of(workDate, daily.getLunchStart());
-
-                LocalDateTime lunchStop =
-                        LocalDateTime.of(workDate, daily.getLunchStop());
-
-                boolean workedThroughLunch = 
-                        !clockIn.getAdjustedTimeStamp().isAfter(lunchStart)
-                        && !clockOut.getAdjustedTimeStamp().isBefore(lunchStop);
-		
-                if (workedThroughLunch){
-                    
-                    lunchDays.add(workDate);
-		    
-                }
-                
-            }
-            
+        if (punchlist == null || shift == null) {
+            throw new IllegalArgumentException(
+                    "Punch list and shift cannot be null.");
         }
 
-        //Now calculate the total for all work dates
-	int totalMinutes = 0;
+        // Accumulate worked time and finished intervals per work date.
+        Map<LocalDate, Integer> minutesByDate = new HashMap<>();
+        Map<LocalDate, ArrayList<LocalDateTime[]>> intervalsByDate =
+                new HashMap<>();
 
-	for (LocalDate workDate : minutesByDate.keySet()) {
+        Punch clockIn = null;
 
-	    //Get the schedule for the date
-	    DailySchedule daily =
-                shift.getDailySchedule(workDate.getDayOfWeek());
+        for (Punch punch : punchlist) {
+            if (punch.getPunchType() == EventType.TIME_OUT) {
+                // Discard an unfinished pair after a TIME OUT.
+                clockIn = null;
+                continue;
+            }
 
-	    //Get the total minutes worked that day
-	    int totalMinutesForDay = minutesByDate.get(workDate);
-	    
-	    int lunchDuration = daily.getLunchDuration();
-	    
-	    if (employee != null) {
+            if (punch.getPunchType() == EventType.CLOCK_IN) {
+                // Ignore duplicate CLOCK IN punches until a CLOCK OUT arrives.
+                if (clockIn == null) {
+                    clockIn = punch;
+                }
+                continue;
+            }
 
-		if (employee.getType() == EmployeeType.FULL_TIME) {
-		    
-		    lunchDuration = 60;
-		    
-		}else if (employee.getType() == EmployeeType.PART_TIME) {
-                
-		    lunchDuration = 30;
-		    
-		}
-		
-	    }
+            if (punch.getPunchType() == EventType.CLOCK_OUT
+                    && clockIn != null) {
 
-	    //Check whether an automatic lunch deduction is needed
-	    if (lunchDays.contains(workDate)
-                && totalMinutesForDay > daily.getLunchThreshold()) {
+                LocalDateTime start = clockIn.getAdjustedTimeStamp();
+                LocalDateTime stop = punch.getAdjustedTimeStamp();
+                clockIn = null;
 
-		//Subtract this day's scheduled lunch duration
-		totalMinutesForDay -= daily.getLunchDuration();
+                if (start == null || stop == null || !stop.isAfter(start)) {
+                    continue;
+                }
 
-	    }
+                LocalDate workDate = start.toLocalDate();
+                int minutes = (int) Duration.between(start, stop).toMinutes();
 
-	    //Add the day's minutes to the overall total
-	    totalMinutes += totalMinutesForDay;
-	}
+                minutesByDate.put(workDate,
+                        minutesByDate.getOrDefault(workDate, 0) + minutes);
 
-	return totalMinutes;
+                intervalsByDate.computeIfAbsent(workDate,
+                        k -> new ArrayList<>())
+                        .add(new LocalDateTime[]{start, stop});
+            }
+        }
+
+        int totalMinutes = 0;
+
+        for (LocalDate workDate : minutesByDate.keySet()) {
+            DailySchedule daily =
+                    shift.getDailySchedule(workDate.getDayOfWeek());
+            int dailyMinutes = minutesByDate.get(workDate);
+
+            boolean weekend =
+                    workDate.getDayOfWeek() == DayOfWeek.SATURDAY
+                    || workDate.getDayOfWeek() == DayOfWeek.SUNDAY;
+
+            int lunchDuration = daily.getLunchDuration();
+            if (employee != null) {
+                if (employee.getType() == EmployeeType.FULL_TIME) {
+                    lunchDuration = 60;
+                } else if (employee.getType() == EmployeeType.PART_TIME) {
+                    lunchDuration = 30;
+                }
+            }
+
+            ArrayList<LocalDateTime[]> intervals =
+                    intervalsByDate.get(workDate);
+            boolean lunchAlreadyTaken = false;
+
+            LocalDateTime lunchStart =
+                    LocalDateTime.of(workDate, daily.getLunchStart());
+            LocalDateTime lunchStop =
+                    lunchStart.plusMinutes(lunchDuration);
+            LocalDateTime earliestLunch =
+                    lunchStart.minusMinutes(daily.getRoundInterval());
+
+            for (int i = 0; i < intervals.size() - 1; i++) {
+                LocalDateTime previousOut = intervals.get(i)[1];
+                LocalDateTime nextIn = intervals.get(i + 1)[0];
+                long breakMinutes =
+                        Duration.between(previousOut, nextIn).toMinutes();
+
+                // Recognize a qualifying break near scheduled lunch.
+                // A short morning break must not suppress lunch deduction.
+                boolean nearLunch =
+                        !nextIn.isBefore(earliestLunch)
+                        && !previousOut.isAfter(lunchStop);
+
+               boolean longBreak = breakMinutes > lunchDuration;
+
+                if (longBreak ||
+                        (breakMinutes == lunchDuration && nearLunch)) {
+
+                    lunchAlreadyTaken = true;
+                    break;
+                }   
+            }
+
+            // Deduct lunch only on qualifying weekdays without a lunch break.
+            if (!weekend && !lunchAlreadyTaken
+                    && dailyMinutes > daily.getLunchThreshold()) {
+                dailyMinutes -= lunchDuration;
+            }
+
+            totalMinutes += dailyMinutes;
+        }
+
+        return totalMinutes;
     }
+
     
 
     // Convert an adjusted daily punch list into JSON.
@@ -758,4 +742,6 @@ public final class DAOUtility {
 	return new PayrollResult(employee, totalMinutes, regularMinutes, overtimeMinutes, regularPay, overtimePay, totalPay);
     }
 }
+
+
 

@@ -1,4 +1,3 @@
-
 package edu.jsu.mcis.cs310.tas_fa26.dao;
 
 import java.sql.*;
@@ -10,6 +9,7 @@ import java.time.DayOfWeek;
 import java.time.temporal.TemporalAdjusters;
 import edu.jsu.mcis.cs310.tas_fa26.Punch;
 import edu.jsu.mcis.cs310.tas_fa26.Shift;
+import edu.jsu.mcis.cs310.tas_fa26.DailySchedule;
 import java.util.ArrayList;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -304,8 +304,9 @@ public class ReportDAO {
                     }
 
                     //Get the employee's assigned shift
-                    Shift shift = employee.getShift();
-
+                   Shift shift = daoFactory.getShiftDAO().find(
+                         employee.getBadge(), date);
+                  
                     //Get punches for the selected pay period
                     ArrayList<Punch> punchlist =
                             daoFactory.getPunchDAO().list(
@@ -322,6 +323,9 @@ public class ReportDAO {
                     int totalMinutes =
                             DAOUtility.calculateTotalMinutes(
                                     punchlist, shift);
+
+
+                  
 
                     //Do not allow negative worked time
                     totalMinutes = Math.max(0, totalMinutes);
