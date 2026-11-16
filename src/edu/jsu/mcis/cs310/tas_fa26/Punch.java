@@ -373,7 +373,7 @@ public class Punch {
         //Round to the nearest interval
         double position = minutesIntoInterval + (time.getSecond() / 60.0) + (time.getNano() / 60000000000.0);
         
-        if(position < interval / 2.0){
+        if (minutesIntoInterval < interval / 2){
             
             roundedMinutes = lower;
             
