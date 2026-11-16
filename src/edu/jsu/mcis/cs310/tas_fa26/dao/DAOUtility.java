@@ -741,6 +741,37 @@ public final class DAOUtility {
 	//Return all payroll into
 	return new PayrollResult(employee, totalMinutes, regularMinutes, overtimeMinutes, regularPay, overtimePay, totalPay);
     }
+    
+    //Calculate the total amount of money owed to all employees for the selected pay period
+    public static BigDecimal calculatePayPeriodTotal(List<PayrollResult> payrollResults){
+	
+	//Make sure the payroll list exists
+	if(payrollResults == null){
+	    
+	    throw new IllegalArgumentException("Payroll results cannot be null.");
+	    
+	}
+	
+	//Start the comman payroll total at zero
+	BigDecimal payPeriodTotal = BigDecimal.ZERO;
+	
+	//Add each employee's total pay
+	for (PayrollResult result : payrollResults){
+	    
+	    if(result == null){
+		
+		throw new IllegalArgumentException("Payroll result cannot be null.");
+		
+	    }
+	    
+	    payPeriodTotal = payPeriodTotal.add(result.getTotalPay());
+	    
+	}
+	
+	//Return the final amount rounded to two decimal places
+	return payPeriodTotal.setScale(2, RoundingMode.HALF_UP);
+	
+    }
 }
 
 
