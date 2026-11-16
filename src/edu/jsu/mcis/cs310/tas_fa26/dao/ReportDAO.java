@@ -13,11 +13,13 @@ import edu.jsu.mcis.cs310.tas_fa26.Shift;
 import java.util.ArrayList;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 /**
  * <p>This will be used for all of the Employee reports</p>
  *
- * @author Rodney Hicks
+ * @author Rodney Hicks, Chandler Long
  */
 public class ReportDAO {
     
@@ -409,5 +411,94 @@ public class ReportDAO {
         return Jsoner.serialize(employees);
     }
     
-}
+    /**
+     * <p>Generates a "Who's In, Who's Out" report for a given timestamp and optional department.</p>
+     * 
+     * @param timestamp the target date and time for evaluating employee punch status
+     * @param departmentId the department ID to filter by, null gives all departments
+     * @return a JsonArray containing the formatted employee status records
+     */
+    public String getWhosInWhosOut(LocalDateTime timestamp, Integer departmentId) {
+        JsonArray records = new JsonArray();
 
+        DateTimeFormatter dbFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        DateTimeFormatter displayFormatter = DateTimeFormatter.ofPattern("EEE MM/dd/yyyy HH:mm:ss");
+        String formattedTimestamp = timestamp.format(dbFormatter);
+
+        StringBuilder query = new StringBuilder(
+                "SELECT e.firstname, " +
+                "e.lastname, " + 
+                "e.badgeid, " +
+                "t.description AS employeetype, " +
+                "s.description AS shift, " +
+                "(SELECT p.eventtypeid FROM event p " + 
+                "WHERE p.badgeid = e.badgeid " + 
+                "AND p.timestamp <= ? " +
+                "ORDER BY p.timestamp DESC, p.id " + 
+                "DESC LIMIT 1) AS lastpunchtype, " +
+                "(SELECT p.timestamp FROM event p " +
+                "WHERE p.badgeid = e.badgeid " + 
+                "AND p.timestamp <= ? " +
+                "ORDER BY p.timestamp DESC, p.id " + 
+                "DESC LIMIT 1) AS clockintime " +
+                "FROM employee e JOIN employeetype t " + 
+                "ON e.employeetypeid = t.id JOIN shift s ON e.shiftid = s.id "
+        );
+
+        if (departmentId != null) {
+            query.append("WHERE e.departmentid = ? ");
+        }
+
+        // Sorting: Status ("In" first), Employee Type ("Full-Time" before "Temporary"), Last Name, First Name
+        query.append("ORDER BY FIELD(lastpunchtype, 1) DESC, " +
+                " e.employeetypeid DESC, " +
+                "e.lastname ASC, e.firstname ASC "
+        );
+
+        try (Connection conn = daoFactory.getConnection();
+            PreparedStatement ps = conn.prepareStatement(query.toString())) {
+
+            ps.setString(1, formattedTimestamp);
+            ps.setString(2, formattedTimestamp);
+
+            if (departmentId != null) {
+                ps.setInt(3, departmentId);
+            }
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    JsonObject record = new JsonObject();
+
+                    record.put("firstname", rs.getString("firstname"));
+                    record.put("lastname", rs.getString("lastname"));
+                    record.put("badgeid", rs.getString("badgeid"));
+                    record.put("employeetype", rs.getString("employeetype"));
+                    record.put("shift", rs.getString("shift"));
+
+                    int lastPunchType = rs.getInt("lastpunchtype");
+                    boolean isIn = (lastPunchType == 1); // Punch type 1 = CLOCK_IN
+
+                    if (isIn) {
+                        record.put("status", "In");
+                        Timestamp clockInTime = rs.getTimestamp("clockintime");
+                        if (clockInTime != null) {
+                            String arrivedFormat = clockInTime.toLocalDateTime()
+                                    .format(displayFormatter).toUpperCase();
+                            record.put("arrived", arrivedFormat);
+                        }
+                    } else { 
+                        record.put("status", "Out");
+                    }
+
+                    records.add(record);
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new DAOException(e.getMessage());
+        } 
+
+        return Jsoner.serialize(records);
+    }
+    
+}
