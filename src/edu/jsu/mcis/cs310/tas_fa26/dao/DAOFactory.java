@@ -111,4 +111,11 @@ public final class DAOFactory {
         return new ReportDAO(this);
     }
 
+
+    // Create a DAO for PTO and VTO requests
+    public TimeOffDAO getTimeOffDAO() {
+        return new TimeOffDAO(this);
+    }
+
+
 }
