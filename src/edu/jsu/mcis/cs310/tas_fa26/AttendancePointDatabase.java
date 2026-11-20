@@ -8,9 +8,10 @@ import java.sql.SQLException;
 public class AttendancePointDatabase {
 
     private static final String CREATE_TABLE =
+            // Creating the database in SQL
             "CREATE TABLE IF NOT EXISTS attendancepoints ("
             + "id INT NOT NULL AUTO_INCREMENT, "
-            + "employeeid INT NOT NULL, "
+            + "employeeid INT UNSIGNED NOT NULL, "
             + "eventdate DATE NOT NULL, "
             + "reason VARCHAR(100) NOT NULL, "
             + "points DECIMAL(5,2) NOT NULL, "

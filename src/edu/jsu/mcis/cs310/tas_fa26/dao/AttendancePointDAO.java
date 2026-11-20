@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 public class AttendancePointDAO {
+    //Where it can look for the information that it needs
     private static final String QUERY_CREATE =
             "INSERT INTO attendancepoints "
             + "(employeeid, eventdate, reason, points, notes) "
@@ -27,6 +28,7 @@ public class AttendancePointDAO {
         this.daoFactory = daoFactory;
 
     }
+    //To add things to the attendancePoint so it is not left blank
 
     public int create(AttendancePoint attendancePoint) {
 
@@ -118,7 +120,7 @@ public class AttendancePointDAO {
 
     return points;
 }
-    
+    //For get the total points for an employee
     public BigDecimal getTotalPoints(int employeeID) {
 
     BigDecimal total = BigDecimal.ZERO;

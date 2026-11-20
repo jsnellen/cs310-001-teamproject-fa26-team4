@@ -55,7 +55,6 @@ public class AttendancePointTest{
             }
         }
 
-    /** Create and track a test record so @After can safely remove it. */
     private int createTestPoint(String reason, String points) {
         AttendancePoint point = new AttendancePoint(
                 null,

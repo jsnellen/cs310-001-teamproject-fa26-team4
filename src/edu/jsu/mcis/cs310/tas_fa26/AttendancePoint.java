@@ -5,13 +5,14 @@ import java.math.BigDecimal;
 
 public class AttendancePoint {
     
-    
+   // Makeing the varibales that will be used 
 private Integer id;
 private int employeeID;
 private LocalDate eventDate;
 private String reason;
 private BigDecimal points;
 private String notes;
+
 
 public AttendancePoint(
         Integer id,
@@ -28,6 +29,7 @@ public AttendancePoint(
     this.points = points;
     this.notes = notes;
 }
+//Hvaieng the getters for all of them
 public Integer getId() {
     return id;
 }

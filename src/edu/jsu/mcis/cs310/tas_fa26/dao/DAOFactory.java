@@ -40,7 +40,7 @@ public final class DAOFactory {
 
     }
 
-    Connection getConnection() {
+   public  Connection getConnection() {
         return conn;
     }
 
@@ -110,12 +110,22 @@ public final class DAOFactory {
     public ReportDAO getReportDAO() {
         return new ReportDAO(this);
     }
-
-
-    // Create a DAO for PTO and VTO requests
-    public TimeOffDAO getTimeOffDAO() {
-        return new TimeOffDAO(this);
-    }
-
+    
+public AttendancePointDAO getAttendancePointDAO() {
+    return new AttendancePointDAO(this);
 
 }
+}
+
+/*<<<<<<< Updated upstream
+
+// Create a DAO for PTO and VTO requests
+public TimeOffDAO getTimeOffDAO() {
+return new TimeOffDAO(this);
+}
+
+
+=======
+
+>>>>>>> Stashed changes
+}*/
