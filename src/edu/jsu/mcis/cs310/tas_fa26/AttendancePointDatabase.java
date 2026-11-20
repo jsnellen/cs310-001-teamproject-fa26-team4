@@ -18,7 +18,7 @@ public class AttendancePointDatabase {
 
     public static void main(String[] args) {
 
-        String CREATE_TABLE =
+         String sqlQuery =
             // Creating the database in SQL
             "CREATE TABLE IF NOT EXISTS attendancepoints ("
             + "id INT NOT NULL AUTO_INCREMENT, "
