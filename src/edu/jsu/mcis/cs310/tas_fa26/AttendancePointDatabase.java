@@ -1,10 +1,9 @@
-
 package edu.jsu.mcis.cs310.tas_fa26;
-
-import edu.jsu.mcis.cs310.tas_fa26.dao.DAOFactory;
 import java.sql.Connection;
-import java.sql.Statement;
+import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.sql.Statement;
+
 
 public class AttendancePointDatabase {
     
@@ -31,15 +30,22 @@ public class AttendancePointDatabase {
             + "CONSTRAINT fk_attendancepoints_employee "
             + "FOREIGN KEY (employeeid) REFERENCES employee(id)"
             + ") ENGINE=InnoDB";
-    }
+    
 
-    public static void initialize(Connection conn)
-            throws SQLException {
+        try (
+            Connection connection = DriverManager.getConnection(
+                    SERVER_URL, USERNAME, PASSWORD);
+            Statement statement = connection.createStatement()
+        ) {
 
-        try (Statement stmt = conn.createStatement()) {
+            // Execute the SQL query
+            statement.executeUpdate(sqlQuery);
 
-            stmt.executeUpdate(CREATE_TABLE);
+            System.out.println(
+                    "Attendance_Point table created successfully!");
 
+        } catch (SQLException e) {
+            System.err.println("Error creating Attendance_Point table.");
         }
     }
 }

@@ -115,17 +115,15 @@ public AttendancePointDAO getAttendancePointDAO() {
     return new AttendancePointDAO(this);
 
 }
-}
-
-/*<<<<<<< Updated upstream
 
 // Create a DAO for PTO and VTO requests
 public TimeOffDAO getTimeOffDAO() {
-return new TimeOffDAO(this);
+    return new TimeOffDAO(this);
+}
+
 }
 
 
-=======
 
->>>>>>> Stashed changes
-}*/
+
+

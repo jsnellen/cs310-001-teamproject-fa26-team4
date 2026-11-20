@@ -1,6 +1,5 @@
 package edu.jsu.mcis.cs310.tas_fa26;
 
-import edu.jsu.mcis.cs310.tas_fa26.AttendancePoint;
 import edu.jsu.mcis.cs310.tas_fa26.dao.DAOFactory;
 import edu.jsu.mcis.cs310.tas_fa26.dao.AttendancePointDAO;
 import java.math.BigDecimal;
@@ -31,9 +30,6 @@ public class AttendancePointTest{
 
             //Get the shared connection
             Connection conn = daoFactory.getConnection();
-
-            //Create the table during the test
-            AttendancePointDatabase.initialize(conn);
 
             //Get our AttendancePointDAO
             pointDAO = daoFactory.getAttendancePointDAO();
