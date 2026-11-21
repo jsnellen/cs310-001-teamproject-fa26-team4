@@ -7,7 +7,7 @@ import java.sql.Statement;
 
 /**
  *
- * @author rylee
+ * @author rylee, Rodney
  */
 public class TimeOffDatabase {
     
@@ -18,67 +18,63 @@ public class TimeOffDatabase {
     
     public static void main(String[] args) {
 
-         String sqlQuery =
-            // Creating the database in SQL
-           "CREATE TABLE IF NOT EXISTS ptobalance ("
-	   + "employeeid INT UNSIGNED PRIMARY KEY,"
-	   + "availablehours DECIMAL(7,2) NOT NULL DEFAULT 0,"
-	   + "FOREIGN KEY (employeeid) REFERENCES employee(id),"
-	   + "CONSTRAINT chk_pto_balance"
-	   + "CHECK (availablehours >= 0))";
-    
+           // Create the PTO balance table
+        String sqlQueryPTO =
+            "CREATE TABLE IF NOT EXISTS ptobalance ("
+            + "employeeid INT UNSIGNED PRIMARY KEY, "
+            + "availablehours DECIMAL(7,2) NOT NULL DEFAULT 0, "
+            + "FOREIGN KEY (employeeid) REFERENCES employee(id), "
+            + "CONSTRAINT chk_pto_balance "
+            + "CHECK (availablehours >= 0)"
+            + ") ENGINE=InnoDB";
+
+
+        // Create the time off request table
+        String sqlQueryTimeOff =
+            "CREATE TABLE IF NOT EXISTS timeoffrequest ("
+            + "id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, "
+            + "employeeid INT UNSIGNED NOT NULL, "
+            + "requestdate DATE NOT NULL, "
+            + "hours DECIMAL(5,2) NOT NULL, "
+            + "type VARCHAR(10) NOT NULL, "
+            + "status VARCHAR(10) NOT NULL DEFAULT 'PENDING', "
+            + "CONSTRAINT chk_timeoff_hours "
+            + "CHECK (hours > 0 AND hours <= 24), "
+            + "CONSTRAINT chk_timeoff_type "
+            + "CHECK (type IN ('PTO', 'VTO')), "
+            + "CONSTRAINT chk_timeoff_status "
+            + "CHECK (status IN ('PENDING', 'APPROVED', 'DENIED')), "
+            + "FOREIGN KEY (employeeid) REFERENCES employee(id)"
+            + ") ENGINE=InnoDB";
+
+
+        // Connect to the database
         try (
             Connection connection = DriverManager.getConnection(
                     SERVER_URL, USERNAME, PASSWORD);
+
             Statement statement = connection.createStatement()
         ) {
 
-            // Execute the SQL query
-            statement.executeUpdate(sqlQuery);
+            // Execute the first SQL query
+            statement.executeUpdate(sqlQueryPTO);
 
             System.out.println(
-                    "Time_Off table created successfully!");
+                    "PTO Balance table created successfully!");
 
-        } catch (SQLException e) {
-            System.err.println("Error creating Time_off table.");
-        }
-    }
-    
-    public static void main(String[] args) {
 
-         String sqlQuery =
-            // Creating the database in SQL
-          "CREATE TABLE IF NOT EXISTS timeoffrequest ("
-	  + "id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,"
-	  + "employeeid INT UNSIGNED NOT NULL,"
-	  + "requestdate DATE NOT NULL,"
-	  + "hours DECIMAL(5,2) NOT NULL,"
-	  + "type VARCHAR(10) NOT NULL,"
-	  + "status VARCHAR(10) NOT NULL DEFAULT 'PENDING',"
-	  + "CONSTRAINT chk_timeoff_hours"
-	  + "CHECK (hours > 0 AND hours <= 24),"
-	  + "CONSTRAINT chk_timeoff_type"
-	  + "CHECK (type IN ('PTO', 'VTO')),"
-	  + "CONSTRAINT chk_timeoff_status"
-	  + "CHECK (status IN ('PENDING', 'APPROVED', 'DENIED')),"
-	  + "FOREIGN KEY (employeeid) REFERENCES employee(id))";
-    
-        try (
-            Connection connection = DriverManager.getConnection(
-                    SERVER_URL, USERNAME, PASSWORD);
-            Statement statement = connection.createStatement()
-        ) {
-
-            // Execute the SQL query
-            statement.executeUpdate(sqlQuery);
+            // Execute the second SQL query
+            statement.executeUpdate(sqlQueryTimeOff);
 
             System.out.println(
-                    "Attendance_Point table created successfully!");
+                    "Time Off Request table created successfully!");
 
         } catch (SQLException e) {
-            System.err.println("Error creating Attendance_Point table.");
+
+            System.err.println(
+                    "Error creating Time Off tables.");
+
+            e.printStackTrace();
         }
     }
 }
-
-
